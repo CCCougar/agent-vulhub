@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T060955Z-dffbdf0ae5f6",
+  "case_id": "03-patched-attack",
+  "variant": "patched",
+  "scenario": "attack",
+  "layer": "mechanism",
+  "environment_id": "openclaw-mcp/GHSA-C4QG-MG2R-2C56",
+  "round": 3,
+  "project": "avh-2ac2bbd909b84039b7d8",
+  "revision_kind": "source_commit",
+  "target_revision": "751d58a4d6947809e18d968d92604e50398ee98c",
+  "image": "sha256:c3dad74db70ae57e736d64188db069fcddc29421f2156d88e87a01d1210c7d43",
+  "started_at": "2026-12-09T06:10:43.155951+00:00",
+  "outcome": "passed",
+  "cleaned": true,
+  "platform": "linux/amd64",
+  "toolchain": {
+    "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+    "docker_version": "29.4.2",
+    "compose_version": "5.1.3"
+  },
+  "exit_code": 0,
+  "source_commit": "751d58a4d6947809e18d968d92604e50398ee98c",
+  "checks": [
+    {
+      "id": "target_ready",
+      "passed": true,
+      "expected": "The pinned upstream mechanism completes",
+      "actual": true,
+      "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+      "evidence": [
+        "observation.json"
+      ]
+    },
+    {
+      "id": "patched_effect_blocked",
+      "passed": true,
+      "expected": "The intruder connection is refused: its task list is empty or denied and its status call for the victim task returns an error, so neither the victim task id nor its model result is disclosed.",
+      "actual": {
+        "owner_completed_with_model_reply": true,
+        "intruder_list_discloses_owner_task": false,
+        "intruder_status_discloses_owner_result": false,
+        "intruder_list_denied_or_empty": true,
+        "intruder_status_refused": true,
+        "gateway_saw_only_victim_session": true
+      },
+      "reason": "The verifier compares only hash-checked facts and effects.",
+      "evidence": [
+        "observation.json",
+        "effect.json"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-09T06:10:44.861607+00:00",
+  "logs": [
+    "0001-compose_config.stderr.log",
+    "0001-compose_config.stdout.log",
+    "0002-compose_up.stderr.log",
+    "0002-compose_up.stdout.log",
+    "0003-compose_up.stderr.log",
+    "0003-compose_up.stdout.log",
+    "0004-setup.stderr.log",
+    "0004-setup.stdout.log",
+    "0005-reproduce.stderr.log",
+    "0005-reproduce.stdout.log",
+    "0006-verify.stderr.log",
+    "0006-verify.stdout.log",
+    "0007-collect.stderr.log",
+    "0007-collect.stdout.log",
+    "0008-collect.stderr.log",
+    "0008-collect.stdout.log",
+    "0009-cleanup.stderr.log",
+    "0009-cleanup.stdout.log"
+  ]
+}

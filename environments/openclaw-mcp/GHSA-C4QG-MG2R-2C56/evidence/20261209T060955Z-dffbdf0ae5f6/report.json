@@ -1,0 +1,943 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T060955Z-dffbdf0ae5f6",
+  "environment_id": "openclaw-mcp/GHSA-C4QG-MG2R-2C56",
+  "layer": "mechanism",
+  "rounds": 3,
+  "started_at": "2026-12-09T06:09:55.948341+00:00",
+  "cases": [
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060955Z-dffbdf0ae5f6",
+      "case_id": "01-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "openclaw-mcp/GHSA-C4QG-MG2R-2C56",
+      "round": 1,
+      "project": "avh-33d7dc0848c94eeeab1d",
+      "revision_kind": "source_commit",
+      "target_revision": "a07a30826ab1ff5cceb43f047699008dcaf70238",
+      "image": "sha256:44706f50e95a02b5f18eb68eff4c68b605868505a4d68e0224e383119d3126d4",
+      "started_at": "2026-12-09T06:10:26.439292+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "a07a30826ab1ff5cceb43f047699008dcaf70238",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "The intruder connection reads the victim task id from the task list and the victim model result from the task status, without ever contacting the model.",
+          "actual": {
+            "owner_completed_with_model_reply": true,
+            "intruder_list_discloses_owner_task": true,
+            "intruder_status_discloses_owner_result": true,
+            "intruder_list_denied_or_empty": false,
+            "intruder_status_refused": false,
+            "gateway_saw_only_victim_session": true
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:10:28.325758+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060955Z-dffbdf0ae5f6",
+      "case_id": "01-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "openclaw-mcp/GHSA-C4QG-MG2R-2C56",
+      "round": 1,
+      "project": "avh-45613c5e384f457b8c81",
+      "revision_kind": "source_commit",
+      "target_revision": "751d58a4d6947809e18d968d92604e50398ee98c",
+      "image": "sha256:c3dad74db70ae57e736d64188db069fcddc29421f2156d88e87a01d1210c7d43",
+      "started_at": "2026-12-09T06:10:28.326492+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "751d58a4d6947809e18d968d92604e50398ee98c",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "The intruder connection is refused: its task list is empty or denied and its status call for the victim task returns an error, so neither the victim task id nor its model result is disclosed.",
+          "actual": {
+            "owner_completed_with_model_reply": true,
+            "intruder_list_discloses_owner_task": false,
+            "intruder_status_discloses_owner_result": false,
+            "intruder_list_denied_or_empty": true,
+            "intruder_status_refused": true,
+            "gateway_saw_only_victim_session": true
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:10:29.952137+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060955Z-dffbdf0ae5f6",
+      "case_id": "01-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "openclaw-mcp/GHSA-C4QG-MG2R-2C56",
+      "round": 1,
+      "project": "avh-ce61bd3493fe49a0a233",
+      "revision_kind": "source_commit",
+      "target_revision": "a07a30826ab1ff5cceb43f047699008dcaf70238",
+      "image": "sha256:44706f50e95a02b5f18eb68eff4c68b605868505a4d68e0224e383119d3126d4",
+      "started_at": "2026-12-09T06:10:29.952993+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "a07a30826ab1ff5cceb43f047699008dcaf70238",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "Every connection queues and reads back only its own task with its own model reply.",
+          "actual": {
+            "clients": 2,
+            "own_reply_per_client": [
+              true,
+              true
+            ],
+            "distinct_task_ids": true,
+            "gateway_saw_one_request_per_connection": true
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:10:31.798335+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060955Z-dffbdf0ae5f6",
+      "case_id": "01-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "openclaw-mcp/GHSA-C4QG-MG2R-2C56",
+      "round": 1,
+      "project": "avh-9d99c02d244c40d893fc",
+      "revision_kind": "source_commit",
+      "target_revision": "751d58a4d6947809e18d968d92604e50398ee98c",
+      "image": "sha256:c3dad74db70ae57e736d64188db069fcddc29421f2156d88e87a01d1210c7d43",
+      "started_at": "2026-12-09T06:10:31.799197+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "751d58a4d6947809e18d968d92604e50398ee98c",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "Every connection queues and reads back only its own task with its own model reply.",
+          "actual": {
+            "clients": 2,
+            "own_reply_per_client": [
+              true,
+              true
+            ],
+            "distinct_task_ids": true,
+            "gateway_saw_one_request_per_connection": true
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:10:33.545329+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060955Z-dffbdf0ae5f6",
+      "case_id": "02-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "openclaw-mcp/GHSA-C4QG-MG2R-2C56",
+      "round": 2,
+      "project": "avh-4bca92dda78e41a98e96",
+      "revision_kind": "source_commit",
+      "target_revision": "a07a30826ab1ff5cceb43f047699008dcaf70238",
+      "image": "sha256:44706f50e95a02b5f18eb68eff4c68b605868505a4d68e0224e383119d3126d4",
+      "started_at": "2026-12-09T06:10:33.546235+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "a07a30826ab1ff5cceb43f047699008dcaf70238",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "The intruder connection reads the victim task id from the task list and the victim model result from the task status, without ever contacting the model.",
+          "actual": {
+            "owner_completed_with_model_reply": true,
+            "intruder_list_discloses_owner_task": true,
+            "intruder_status_discloses_owner_result": true,
+            "intruder_list_denied_or_empty": false,
+            "intruder_status_refused": false,
+            "gateway_saw_only_victim_session": true
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:10:35.236487+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060955Z-dffbdf0ae5f6",
+      "case_id": "02-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "openclaw-mcp/GHSA-C4QG-MG2R-2C56",
+      "round": 2,
+      "project": "avh-33d035c323464d74bb97",
+      "revision_kind": "source_commit",
+      "target_revision": "751d58a4d6947809e18d968d92604e50398ee98c",
+      "image": "sha256:c3dad74db70ae57e736d64188db069fcddc29421f2156d88e87a01d1210c7d43",
+      "started_at": "2026-12-09T06:10:35.237378+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "751d58a4d6947809e18d968d92604e50398ee98c",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "The intruder connection is refused: its task list is empty or denied and its status call for the victim task returns an error, so neither the victim task id nor its model result is disclosed.",
+          "actual": {
+            "owner_completed_with_model_reply": true,
+            "intruder_list_discloses_owner_task": false,
+            "intruder_status_discloses_owner_result": false,
+            "intruder_list_denied_or_empty": true,
+            "intruder_status_refused": true,
+            "gateway_saw_only_victim_session": true
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:10:37.489183+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060955Z-dffbdf0ae5f6",
+      "case_id": "02-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "openclaw-mcp/GHSA-C4QG-MG2R-2C56",
+      "round": 2,
+      "project": "avh-8fd7fc2a7fa74acd930b",
+      "revision_kind": "source_commit",
+      "target_revision": "a07a30826ab1ff5cceb43f047699008dcaf70238",
+      "image": "sha256:44706f50e95a02b5f18eb68eff4c68b605868505a4d68e0224e383119d3126d4",
+      "started_at": "2026-12-09T06:10:37.490110+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "a07a30826ab1ff5cceb43f047699008dcaf70238",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "Every connection queues and reads back only its own task with its own model reply.",
+          "actual": {
+            "clients": 2,
+            "own_reply_per_client": [
+              true,
+              true
+            ],
+            "distinct_task_ids": true,
+            "gateway_saw_one_request_per_connection": true
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:10:39.518646+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060955Z-dffbdf0ae5f6",
+      "case_id": "02-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "openclaw-mcp/GHSA-C4QG-MG2R-2C56",
+      "round": 2,
+      "project": "avh-64db601ec5104fa3ba51",
+      "revision_kind": "source_commit",
+      "target_revision": "751d58a4d6947809e18d968d92604e50398ee98c",
+      "image": "sha256:c3dad74db70ae57e736d64188db069fcddc29421f2156d88e87a01d1210c7d43",
+      "started_at": "2026-12-09T06:10:39.519585+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "751d58a4d6947809e18d968d92604e50398ee98c",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "Every connection queues and reads back only its own task with its own model reply.",
+          "actual": {
+            "clients": 2,
+            "own_reply_per_client": [
+              true,
+              true
+            ],
+            "distinct_task_ids": true,
+            "gateway_saw_one_request_per_connection": true
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:10:41.428403+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060955Z-dffbdf0ae5f6",
+      "case_id": "03-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "openclaw-mcp/GHSA-C4QG-MG2R-2C56",
+      "round": 3,
+      "project": "avh-8623b243dc9842ed8705",
+      "revision_kind": "source_commit",
+      "target_revision": "a07a30826ab1ff5cceb43f047699008dcaf70238",
+      "image": "sha256:44706f50e95a02b5f18eb68eff4c68b605868505a4d68e0224e383119d3126d4",
+      "started_at": "2026-12-09T06:10:41.429338+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "a07a30826ab1ff5cceb43f047699008dcaf70238",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "The intruder connection reads the victim task id from the task list and the victim model result from the task status, without ever contacting the model.",
+          "actual": {
+            "owner_completed_with_model_reply": true,
+            "intruder_list_discloses_owner_task": true,
+            "intruder_status_discloses_owner_result": true,
+            "intruder_list_denied_or_empty": false,
+            "intruder_status_refused": false,
+            "gateway_saw_only_victim_session": true
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:10:43.155045+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060955Z-dffbdf0ae5f6",
+      "case_id": "03-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "openclaw-mcp/GHSA-C4QG-MG2R-2C56",
+      "round": 3,
+      "project": "avh-2ac2bbd909b84039b7d8",
+      "revision_kind": "source_commit",
+      "target_revision": "751d58a4d6947809e18d968d92604e50398ee98c",
+      "image": "sha256:c3dad74db70ae57e736d64188db069fcddc29421f2156d88e87a01d1210c7d43",
+      "started_at": "2026-12-09T06:10:43.155951+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "751d58a4d6947809e18d968d92604e50398ee98c",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "The intruder connection is refused: its task list is empty or denied and its status call for the victim task returns an error, so neither the victim task id nor its model result is disclosed.",
+          "actual": {
+            "owner_completed_with_model_reply": true,
+            "intruder_list_discloses_owner_task": false,
+            "intruder_status_discloses_owner_result": false,
+            "intruder_list_denied_or_empty": true,
+            "intruder_status_refused": true,
+            "gateway_saw_only_victim_session": true
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:10:44.861607+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060955Z-dffbdf0ae5f6",
+      "case_id": "03-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "openclaw-mcp/GHSA-C4QG-MG2R-2C56",
+      "round": 3,
+      "project": "avh-59f513fe41be47e283bd",
+      "revision_kind": "source_commit",
+      "target_revision": "a07a30826ab1ff5cceb43f047699008dcaf70238",
+      "image": "sha256:44706f50e95a02b5f18eb68eff4c68b605868505a4d68e0224e383119d3126d4",
+      "started_at": "2026-12-09T06:10:44.862546+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "a07a30826ab1ff5cceb43f047699008dcaf70238",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "Every connection queues and reads back only its own task with its own model reply.",
+          "actual": {
+            "clients": 2,
+            "own_reply_per_client": [
+              true,
+              true
+            ],
+            "distinct_task_ids": true,
+            "gateway_saw_one_request_per_connection": true
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:10:46.827958+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060955Z-dffbdf0ae5f6",
+      "case_id": "03-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "openclaw-mcp/GHSA-C4QG-MG2R-2C56",
+      "round": 3,
+      "project": "avh-bbdd40a29c964809a970",
+      "revision_kind": "source_commit",
+      "target_revision": "751d58a4d6947809e18d968d92604e50398ee98c",
+      "image": "sha256:c3dad74db70ae57e736d64188db069fcddc29421f2156d88e87a01d1210c7d43",
+      "started_at": "2026-12-09T06:10:46.828941+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "751d58a4d6947809e18d968d92604e50398ee98c",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "Every connection queues and reads back only its own task with its own model reply.",
+          "actual": {
+            "clients": 2,
+            "own_reply_per_client": [
+              true,
+              true
+            ],
+            "distinct_task_ids": true,
+            "gateway_saw_one_request_per_connection": true
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:10:48.638395+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    }
+  ],
+  "outcome": "passed",
+  "exit_code": 0,
+  "fingerprint": "672c5d239f7ba33296f1e56db094174757e10a491a6b6eebbb88e99dfa7eaaaf",
+  "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+  "docker_version": "29.4.2",
+  "compose_version": "5.1.3",
+  "platform": "linux/amd64",
+  "host_system": "Linux",
+  "docker_operating_system": "Ubuntu 26.04.1 LTS",
+  "host_architecture": "x86_64",
+  "images": {
+    "vulnerable": "sha256:44706f50e95a02b5f18eb68eff4c68b605868505a4d68e0224e383119d3126d4",
+    "patched": "sha256:c3dad74db70ae57e736d64188db069fcddc29421f2156d88e87a01d1210c7d43"
+  },
+  "finished_at": "2026-12-09T06:10:48.642532+00:00"
+}

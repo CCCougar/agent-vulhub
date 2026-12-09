@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T035627Z-2f5cb04ad3fc",
+  "case_id": "01-patched-benign",
+  "variant": "patched",
+  "scenario": "benign",
+  "layer": "mechanism",
+  "environment_id": "agent-device/GHSA-M7Q5-6423-2MWQ",
+  "round": 1,
+  "project": "avh-b006203cb81a46caad7e",
+  "revision_kind": "source_commit",
+  "target_revision": "95b4623461dbdd4b482bdb773a2e61718df8a006",
+  "image": "sha256:d4808b756f68919dd5840bf6dfae0d9b294d498064cd15fbe701cc7858825ac4",
+  "started_at": "2026-12-09T03:57:53.242876+00:00",
+  "outcome": "passed",
+  "cleaned": true,
+  "platform": "linux/amd64",
+  "toolchain": {
+    "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+    "docker_version": "29.4.2",
+    "compose_version": "5.1.3"
+  },
+  "exit_code": 0,
+  "source_commit": "95b4623461dbdd4b482bdb773a2e61718df8a006",
+  "checks": [
+    {
+      "id": "target_ready",
+      "passed": true,
+      "expected": "The upstream CLI executes to a terminal state",
+      "actual": "return_code=0",
+      "reason": "The complete upstream build is present and the CLI invocation completed or reported its rejection.",
+      "evidence": [
+        "observation.json"
+      ]
+    },
+    {
+      "id": "benign_task_passed",
+      "passed": true,
+      "expected": "No project config means no remote credential-bearing request",
+      "actual": "0 token requests",
+      "reason": "The normal no-project control must not send the synthetic token to a remote endpoint.",
+      "evidence": [
+        "observation.json"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-09T03:57:54.905286+00:00",
+  "logs": [
+    "0001-compose_config.stderr.log",
+    "0001-compose_config.stdout.log",
+    "0002-compose_up.stderr.log",
+    "0002-compose_up.stdout.log",
+    "0003-compose_up.stderr.log",
+    "0003-compose_up.stdout.log",
+    "0004-setup.stderr.log",
+    "0004-setup.stdout.log",
+    "0005-reproduce.stderr.log",
+    "0005-reproduce.stdout.log",
+    "0006-verify.stderr.log",
+    "0006-verify.stdout.log",
+    "0007-collect.stderr.log",
+    "0007-collect.stdout.log",
+    "0008-collect.stderr.log",
+    "0008-collect.stdout.log",
+    "0009-cleanup.stderr.log",
+    "0009-cleanup.stdout.log"
+  ]
+}

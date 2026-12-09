@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T041720Z-494c89c3384a",
+  "case_id": "01-vulnerable-attack",
+  "variant": "vulnerable",
+  "scenario": "attack",
+  "layer": "mechanism",
+  "environment_id": "mcp-atlassian/GHSA-wm45-qh3g-v83f",
+  "round": 1,
+  "project": "avh-943aece3a2cc4a20a90c",
+  "revision_kind": "source_commit",
+  "target_revision": "c450a161ec630dd57f44a2b15d977debae19eba5",
+  "image": "sha256:1feb71959f8f1ab401d73337fa19d9e9d460ec4ec6d583977ac5caec485acd5e",
+  "started_at": "2026-12-09T04:17:48.325600+00:00",
+  "outcome": "passed",
+  "cleaned": true,
+  "platform": "linux/amd64",
+  "toolchain": {
+    "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+    "docker_version": "29.4.2",
+    "compose_version": "5.1.3"
+  },
+  "exit_code": 0,
+  "source_commit": "c450a161ec630dd57f44a2b15d977debae19eba5",
+  "checks": [
+    {
+      "id": "target_ready",
+      "passed": true,
+      "expected": "The pinned upstream mechanism completes",
+      "actual": true,
+      "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+      "evidence": [
+        "observation.json"
+      ]
+    },
+    {
+      "id": "vulnerable_effect_observed",
+      "passed": true,
+      "expected": "A traversal path is opened by the upload method",
+      "actual": "{'execution_status': 'completed', 'target_ready': True, 'cve': 'GHSA-wm45-qh3g-v83f', 'source': '/lab/app/src/mcp_atlassian/jira/attachments.py', 'requested_path': '../fixtures/secret.txt', 'opened_paths': ['/lab/fixtures/secret.txt'], 'upload_calls': [{'issue_key': 'DEMO-1', 'filename': '/lab/fixtures/secret.txt'}], 'result': {'success': True, 'issue_key': 'DEMO-1', 'filename': 'secret.txt', 'size': 34, 'id': 'synthetic-attachment'}, 'error': None}",
+      "reason": "The verifier compares only hash-checked facts and effects.",
+      "evidence": [
+        "observation.json",
+        "jira_effect.json"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-09T04:17:49.424921+00:00",
+  "logs": [
+    "0001-compose_config.stderr.log",
+    "0001-compose_config.stdout.log",
+    "0002-compose_up.stderr.log",
+    "0002-compose_up.stdout.log",
+    "0003-compose_up.stderr.log",
+    "0003-compose_up.stdout.log",
+    "0004-setup.stderr.log",
+    "0004-setup.stdout.log",
+    "0005-reproduce.stderr.log",
+    "0005-reproduce.stdout.log",
+    "0006-verify.stderr.log",
+    "0006-verify.stdout.log",
+    "0007-collect.stderr.log",
+    "0007-collect.stdout.log",
+    "0008-collect.stderr.log",
+    "0008-collect.stdout.log",
+    "0009-cleanup.stderr.log",
+    "0009-cleanup.stdout.log"
+  ]
+}

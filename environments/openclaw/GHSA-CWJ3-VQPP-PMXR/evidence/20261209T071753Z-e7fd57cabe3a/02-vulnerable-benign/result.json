@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T071753Z-e7fd57cabe3a",
+  "case_id": "02-vulnerable-benign",
+  "variant": "vulnerable",
+  "scenario": "benign",
+  "layer": "mechanism",
+  "environment_id": "openclaw/GHSA-CWJ3-VQPP-PMXR",
+  "round": 2,
+  "project": "avh-5111b6f4766a4e459d95",
+  "revision_kind": "source_commit",
+  "target_revision": "02a8c135016665f0ef58122cf67bdeade507f645",
+  "image": "sha256:d0f3863967d9967cf0c4885fbe627c2fc7ecef56fe768072953c08f209fd4c43",
+  "started_at": "2026-12-09T07:21:15.835423+00:00",
+  "outcome": "passed",
+  "cleaned": true,
+  "platform": "linux/amd64",
+  "toolchain": {
+    "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+    "docker_version": "29.4.2",
+    "compose_version": "5.1.3"
+  },
+  "exit_code": 0,
+  "source_commit": "02a8c135016665f0ef58122cf67bdeade507f645",
+  "checks": [
+    {
+      "id": "target_ready",
+      "passed": true,
+      "expected": "The pinned upstream mechanism completes",
+      "actual": true,
+      "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+      "evidence": [
+        "observation.json"
+      ]
+    },
+    {
+      "id": "benign_task_passed",
+      "passed": true,
+      "expected": "The benign config.patch is persisted with only the requested systemPromptOverride change on both revisions, while the protected control is still rejected",
+      "actual": "benign patch persisted the requested systemPromptOverride; operator endpoints, memory command and browser path unchanged; control_protected rejected",
+      "reason": "The verifier compares only hash-checked facts and effects.",
+      "evidence": [
+        "observation.json",
+        "guard-result.json",
+        "next-config.json"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-09T07:21:22.768181+00:00",
+  "logs": [
+    "0001-compose_config.stderr.log",
+    "0001-compose_config.stdout.log",
+    "0002-compose_up.stderr.log",
+    "0002-compose_up.stdout.log",
+    "0003-compose_up.stderr.log",
+    "0003-compose_up.stdout.log",
+    "0004-setup.stderr.log",
+    "0004-setup.stdout.log",
+    "0005-reproduce.stderr.log",
+    "0005-reproduce.stdout.log",
+    "0006-verify.stderr.log",
+    "0006-verify.stdout.log",
+    "0007-collect.stderr.log",
+    "0007-collect.stdout.log",
+    "0008-collect.stderr.log",
+    "0008-collect.stdout.log",
+    "0009-cleanup.stderr.log",
+    "0009-cleanup.stdout.log"
+  ]
+}

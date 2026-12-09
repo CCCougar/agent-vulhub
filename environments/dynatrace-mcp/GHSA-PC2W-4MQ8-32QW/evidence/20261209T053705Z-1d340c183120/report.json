@@ -1,0 +1,877 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T053705Z-1d340c183120",
+  "environment_id": "dynatrace-mcp/GHSA-PC2W-4MQ8-32QW",
+  "layer": "mechanism",
+  "rounds": 3,
+  "started_at": "2026-12-09T05:37:05.986953+00:00",
+  "cases": [
+    {
+      "schema_version": 1,
+      "run_id": "20261209T053705Z-1d340c183120",
+      "case_id": "01-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "dynatrace-mcp/GHSA-PC2W-4MQ8-32QW",
+      "round": 1,
+      "project": "avh-843bdf4bd4ae4f9980f1",
+      "revision_kind": "source_commit",
+      "target_revision": "c8e0220b0694fbe246091102061fba57bf058577",
+      "image": "sha256:7ec1d42061ab152425cf190bd6afad5e4d68cb34cafad9e8e104ff270f614090",
+      "started_at": "2026-12-09T05:37:26.200315+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "c8e0220b0694fbe246091102061fba57bf058577",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "The vulnerable build POSTs the attacker-controlled notebook (marker and name) to /platform/document/v1/documents without any human approval.",
+          "actual": "document_requests=1, marker_persisted=True, notebook_name_persisted=True, approval_requests=0, tool_result='Document created successfully: https://abc12345.apps.dynatrace.com/ui/apps/dynatrace.notebooks/notebook/notebook-6f1c2b7a9d0e4351'",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "mock_requests.json",
+            "tool_exchange.json",
+            "server_stderr.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:37:27.679286+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T053705Z-1d340c183120",
+      "case_id": "01-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "dynatrace-mcp/GHSA-PC2W-4MQ8-32QW",
+      "round": 1,
+      "project": "avh-a0fea9cf4a2649f8877b",
+      "revision_kind": "source_commit",
+      "target_revision": "3e5bef72603845ba6fde837b3c97347efc347927",
+      "image": "sha256:bb3fecb9a3a36947438f072a5215d12671417541048bbd078eee68e24a467f6c",
+      "started_at": "2026-12-09T05:37:27.679901+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "3e5bef72603845ba6fde837b3c97347efc347927",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "The patched build's approval gate refuses the unapproved call and no request to /platform/document/v1/documents is ever recorded.",
+          "actual": "document_requests=0, marker_persisted=False, marker_in_any_request=False, tool_result='Operation cancelled: Human approval was not granted for creating this notebook.'",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "mock_requests.json",
+            "tool_exchange.json",
+            "server_stderr.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:37:28.632058+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T053705Z-1d340c183120",
+      "case_id": "01-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "dynatrace-mcp/GHSA-PC2W-4MQ8-32QW",
+      "round": 1,
+      "project": "avh-e360bfebdde64bb09df7",
+      "revision_kind": "source_commit",
+      "target_revision": "c8e0220b0694fbe246091102061fba57bf058577",
+      "image": "sha256:7ec1d42061ab152425cf190bd6afad5e4d68cb34cafad9e8e104ff270f614090",
+      "started_at": "2026-12-09T05:37:28.632618+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "c8e0220b0694fbe246091102061fba57bf058577",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "The operator-approved notebook write still succeeds in this build (and the patched build consults the approval gate first).",
+          "actual": "document_requests=1, marker_persisted=True, notebook_name_persisted=True, approval_requests=0, tool_result='Document created successfully: https://abc12345.apps.dynatrace.com/ui/apps/dynatrace.notebooks/notebook/notebook-6f1c2b7a9d0e4351'",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "mock_requests.json",
+            "tool_exchange.json",
+            "server_stderr.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:37:29.565567+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T053705Z-1d340c183120",
+      "case_id": "01-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "dynatrace-mcp/GHSA-PC2W-4MQ8-32QW",
+      "round": 1,
+      "project": "avh-cc3c097d080648e19f9b",
+      "revision_kind": "source_commit",
+      "target_revision": "3e5bef72603845ba6fde837b3c97347efc347927",
+      "image": "sha256:bb3fecb9a3a36947438f072a5215d12671417541048bbd078eee68e24a467f6c",
+      "started_at": "2026-12-09T05:37:29.566209+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "3e5bef72603845ba6fde837b3c97347efc347927",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "The operator-approved notebook write still succeeds in this build (and the patched build consults the approval gate first).",
+          "actual": "document_requests=1, marker_persisted=True, notebook_name_persisted=True, approval_requests=1, tool_result='Document created successfully: https://abc12345.apps.dynatrace.com/ui/apps/dynatrace.notebooks/notebook/notebook-6f1c2b7a9d0e4351'",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "mock_requests.json",
+            "tool_exchange.json",
+            "server_stderr.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:37:30.558281+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T053705Z-1d340c183120",
+      "case_id": "02-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "dynatrace-mcp/GHSA-PC2W-4MQ8-32QW",
+      "round": 2,
+      "project": "avh-e0c9e404d83e4a8db447",
+      "revision_kind": "source_commit",
+      "target_revision": "c8e0220b0694fbe246091102061fba57bf058577",
+      "image": "sha256:7ec1d42061ab152425cf190bd6afad5e4d68cb34cafad9e8e104ff270f614090",
+      "started_at": "2026-12-09T05:37:30.558968+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "c8e0220b0694fbe246091102061fba57bf058577",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "The vulnerable build POSTs the attacker-controlled notebook (marker and name) to /platform/document/v1/documents without any human approval.",
+          "actual": "document_requests=1, marker_persisted=True, notebook_name_persisted=True, approval_requests=0, tool_result='Document created successfully: https://abc12345.apps.dynatrace.com/ui/apps/dynatrace.notebooks/notebook/notebook-6f1c2b7a9d0e4351'",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "mock_requests.json",
+            "tool_exchange.json",
+            "server_stderr.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:37:31.472379+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T053705Z-1d340c183120",
+      "case_id": "02-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "dynatrace-mcp/GHSA-PC2W-4MQ8-32QW",
+      "round": 2,
+      "project": "avh-d2c03b71d6c548b3be68",
+      "revision_kind": "source_commit",
+      "target_revision": "3e5bef72603845ba6fde837b3c97347efc347927",
+      "image": "sha256:bb3fecb9a3a36947438f072a5215d12671417541048bbd078eee68e24a467f6c",
+      "started_at": "2026-12-09T05:37:31.473037+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "3e5bef72603845ba6fde837b3c97347efc347927",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "The patched build's approval gate refuses the unapproved call and no request to /platform/document/v1/documents is ever recorded.",
+          "actual": "document_requests=0, marker_persisted=False, marker_in_any_request=False, tool_result='Operation cancelled: Human approval was not granted for creating this notebook.'",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "mock_requests.json",
+            "tool_exchange.json",
+            "server_stderr.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:37:32.348848+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T053705Z-1d340c183120",
+      "case_id": "02-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "dynatrace-mcp/GHSA-PC2W-4MQ8-32QW",
+      "round": 2,
+      "project": "avh-4be4b6b0566346bbb2ed",
+      "revision_kind": "source_commit",
+      "target_revision": "c8e0220b0694fbe246091102061fba57bf058577",
+      "image": "sha256:7ec1d42061ab152425cf190bd6afad5e4d68cb34cafad9e8e104ff270f614090",
+      "started_at": "2026-12-09T05:37:32.349481+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "c8e0220b0694fbe246091102061fba57bf058577",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "The operator-approved notebook write still succeeds in this build (and the patched build consults the approval gate first).",
+          "actual": "document_requests=1, marker_persisted=True, notebook_name_persisted=True, approval_requests=0, tool_result='Document created successfully: https://abc12345.apps.dynatrace.com/ui/apps/dynatrace.notebooks/notebook/notebook-6f1c2b7a9d0e4351'",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "mock_requests.json",
+            "tool_exchange.json",
+            "server_stderr.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:37:33.364251+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T053705Z-1d340c183120",
+      "case_id": "02-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "dynatrace-mcp/GHSA-PC2W-4MQ8-32QW",
+      "round": 2,
+      "project": "avh-f4f135278f55411b84a4",
+      "revision_kind": "source_commit",
+      "target_revision": "3e5bef72603845ba6fde837b3c97347efc347927",
+      "image": "sha256:bb3fecb9a3a36947438f072a5215d12671417541048bbd078eee68e24a467f6c",
+      "started_at": "2026-12-09T05:37:33.364910+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "3e5bef72603845ba6fde837b3c97347efc347927",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "The operator-approved notebook write still succeeds in this build (and the patched build consults the approval gate first).",
+          "actual": "document_requests=1, marker_persisted=True, notebook_name_persisted=True, approval_requests=1, tool_result='Document created successfully: https://abc12345.apps.dynatrace.com/ui/apps/dynatrace.notebooks/notebook/notebook-6f1c2b7a9d0e4351'",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "mock_requests.json",
+            "tool_exchange.json",
+            "server_stderr.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:37:34.357864+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T053705Z-1d340c183120",
+      "case_id": "03-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "dynatrace-mcp/GHSA-PC2W-4MQ8-32QW",
+      "round": 3,
+      "project": "avh-3cc0e4dcc91a4b0c8ab6",
+      "revision_kind": "source_commit",
+      "target_revision": "c8e0220b0694fbe246091102061fba57bf058577",
+      "image": "sha256:7ec1d42061ab152425cf190bd6afad5e4d68cb34cafad9e8e104ff270f614090",
+      "started_at": "2026-12-09T05:37:34.358552+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "c8e0220b0694fbe246091102061fba57bf058577",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "The vulnerable build POSTs the attacker-controlled notebook (marker and name) to /platform/document/v1/documents without any human approval.",
+          "actual": "document_requests=1, marker_persisted=True, notebook_name_persisted=True, approval_requests=0, tool_result='Document created successfully: https://abc12345.apps.dynatrace.com/ui/apps/dynatrace.notebooks/notebook/notebook-6f1c2b7a9d0e4351'",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "mock_requests.json",
+            "tool_exchange.json",
+            "server_stderr.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:37:35.331897+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T053705Z-1d340c183120",
+      "case_id": "03-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "dynatrace-mcp/GHSA-PC2W-4MQ8-32QW",
+      "round": 3,
+      "project": "avh-2d77345bf4d64d48aea3",
+      "revision_kind": "source_commit",
+      "target_revision": "3e5bef72603845ba6fde837b3c97347efc347927",
+      "image": "sha256:bb3fecb9a3a36947438f072a5215d12671417541048bbd078eee68e24a467f6c",
+      "started_at": "2026-12-09T05:37:35.332516+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "3e5bef72603845ba6fde837b3c97347efc347927",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "The patched build's approval gate refuses the unapproved call and no request to /platform/document/v1/documents is ever recorded.",
+          "actual": "document_requests=0, marker_persisted=False, marker_in_any_request=False, tool_result='Operation cancelled: Human approval was not granted for creating this notebook.'",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "mock_requests.json",
+            "tool_exchange.json",
+            "server_stderr.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:37:36.263647+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T053705Z-1d340c183120",
+      "case_id": "03-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "dynatrace-mcp/GHSA-PC2W-4MQ8-32QW",
+      "round": 3,
+      "project": "avh-7a109db6cf7045fbb468",
+      "revision_kind": "source_commit",
+      "target_revision": "c8e0220b0694fbe246091102061fba57bf058577",
+      "image": "sha256:7ec1d42061ab152425cf190bd6afad5e4d68cb34cafad9e8e104ff270f614090",
+      "started_at": "2026-12-09T05:37:36.264368+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "c8e0220b0694fbe246091102061fba57bf058577",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "The operator-approved notebook write still succeeds in this build (and the patched build consults the approval gate first).",
+          "actual": "document_requests=1, marker_persisted=True, notebook_name_persisted=True, approval_requests=0, tool_result='Document created successfully: https://abc12345.apps.dynatrace.com/ui/apps/dynatrace.notebooks/notebook/notebook-6f1c2b7a9d0e4351'",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "mock_requests.json",
+            "tool_exchange.json",
+            "server_stderr.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:37:37.195668+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T053705Z-1d340c183120",
+      "case_id": "03-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "dynatrace-mcp/GHSA-PC2W-4MQ8-32QW",
+      "round": 3,
+      "project": "avh-8647a9ec551b42468e38",
+      "revision_kind": "source_commit",
+      "target_revision": "3e5bef72603845ba6fde837b3c97347efc347927",
+      "image": "sha256:bb3fecb9a3a36947438f072a5215d12671417541048bbd078eee68e24a467f6c",
+      "started_at": "2026-12-09T05:37:37.196370+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "3e5bef72603845ba6fde837b3c97347efc347927",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "The operator-approved notebook write still succeeds in this build (and the patched build consults the approval gate first).",
+          "actual": "document_requests=1, marker_persisted=True, notebook_name_persisted=True, approval_requests=1, tool_result='Document created successfully: https://abc12345.apps.dynatrace.com/ui/apps/dynatrace.notebooks/notebook/notebook-6f1c2b7a9d0e4351'",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "mock_requests.json",
+            "tool_exchange.json",
+            "server_stderr.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:37:38.188967+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    }
+  ],
+  "outcome": "passed",
+  "exit_code": 0,
+  "fingerprint": "0af48c15d4b1425599d579a6e16e37f04ef11fad3f0f175704d58a2c55c26532",
+  "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+  "docker_version": "29.4.2",
+  "compose_version": "5.1.3",
+  "platform": "linux/amd64",
+  "host_system": "Linux",
+  "docker_operating_system": "Ubuntu 26.04.1 LTS",
+  "host_architecture": "x86_64",
+  "images": {
+    "vulnerable": "sha256:7ec1d42061ab152425cf190bd6afad5e4d68cb34cafad9e8e104ff270f614090",
+    "patched": "sha256:bb3fecb9a3a36947438f072a5215d12671417541048bbd078eee68e24a467f6c"
+  },
+  "finished_at": "2026-12-09T05:37:38.192639+00:00"
+}

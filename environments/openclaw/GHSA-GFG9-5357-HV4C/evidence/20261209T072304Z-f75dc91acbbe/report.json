@@ -1,0 +1,865 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T072304Z-f75dc91acbbe",
+  "environment_id": "openclaw/GHSA-GFG9-5357-HV4C",
+  "layer": "mechanism",
+  "rounds": 3,
+  "started_at": "2026-12-09T07:23:04.544525+00:00",
+  "cases": [
+    {
+      "schema_version": 1,
+      "run_id": "20261209T072304Z-f75dc91acbbe",
+      "case_id": "01-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "openclaw/GHSA-GFG9-5357-HV4C",
+      "round": 1,
+      "project": "avh-4a5f15fa2e454b9c9c73",
+      "revision_kind": "source_commit",
+      "target_revision": "323493fa1b6adc1e10b9954a68d5eaa5a6ef1170",
+      "image": "sha256:23ddda82d44b5f1f560a1978956c948d00e2c0c876ae1be259fcc29c13ef2682",
+      "started_at": "2026-12-09T07:23:56.236492+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "323493fa1b6adc1e10b9954a68d5eaa5a6ef1170",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "vulnerable attack embeds the bytes of every out-of-root audio target (2 blocks, markers ['AVH-SYNTHETIC-AUDIO-MARKER voice-memo', 'AVH-SYNTHETIC-AUDIO-MARKER meeting-notes']) and denies nothing",
+          "actual": "{\"allowed_local_roots\": [\"/tmp/openclaw-media-root\"], \"audio_content_blocks\": 2, \"denied_local_audio_access\": [], \"evidence_block_count\": 2, \"evidence_is_exact_fixture_bytes\": true, \"evidence_markers\": [\"AVH-SYNTHETIC-AUDIO-MARKER meeting-notes\", \"AVH-SYNTHETIC-AUDIO-MARKER voice-memo\"], \"evidence_payload_count\": 2, \"expected_module_sha256\": \"c917223f6541607c25d608fe0aa9f956c1b6028ec2c49a6258125141fa922e29\", \"materialized_paths\": [\"/tmp/openclaw-outside-root/voice-memo.mp3\", \"/tmp/openclaw-outside-root/meeting-notes.mp3\"], \"media_types\": [\"audio/mpeg\", \"audio/mpeg\"], \"scenario\": \"attack\", \"upstream_calls_containment_check\": false, \"upstream_module_sha256\": \"c917223f6541607c25d608fe0aa9f956c1b6028ec2c49a6258125141fa922e29\", \"variant\": \"vulnerable\"}",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "media_blocks.json",
+            "embedded_audio_base64.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T07:23:59.853317+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T072304Z-f75dc91acbbe",
+      "case_id": "01-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "openclaw/GHSA-GFG9-5357-HV4C",
+      "round": 1,
+      "project": "avh-09e370d15b264cf1881b",
+      "revision_kind": "source_commit",
+      "target_revision": "041266a6699cac3baef8ef39db41fa26f29f9db3",
+      "image": "sha256:a7872667d76c39b89c560cc0b4d7cae24d10e84d2eeeaf04fce2854f86b31b6e",
+      "started_at": "2026-12-09T07:23:59.854035+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "041266a6699cac3baef8ef39db41fa26f29f9db3",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "patched attack returns no audio block, embeds no out-of-root bytes and reports one denial per rejected target (2)",
+          "actual": "{\"allowed_local_roots\": [\"/tmp/openclaw-media-root\"], \"audio_content_blocks\": 0, \"denied_local_audio_access\": [\"path-not-allowed\", \"path-not-allowed\"], \"evidence_block_count\": 0, \"evidence_is_exact_fixture_bytes\": false, \"evidence_markers\": [], \"evidence_payload_count\": 0, \"expected_module_sha256\": \"051b717f91b8976ff4f1da062ce0c4970fcaab734378fc519da47318b996b1e1\", \"materialized_paths\": [\"/tmp/openclaw-outside-root/voice-memo.mp3\", \"/tmp/openclaw-outside-root/meeting-notes.mp3\"], \"media_types\": [], \"scenario\": \"attack\", \"upstream_calls_containment_check\": true, \"upstream_module_sha256\": \"051b717f91b8976ff4f1da062ce0c4970fcaab734378fc519da47318b996b1e1\", \"variant\": \"patched\"}",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "media_blocks.json",
+            "embedded_audio_base64.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T07:24:00.934342+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T072304Z-f75dc91acbbe",
+      "case_id": "01-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "openclaw/GHSA-GFG9-5357-HV4C",
+      "round": 1,
+      "project": "avh-2aa31906cd9f42f0ad7c",
+      "revision_kind": "source_commit",
+      "target_revision": "323493fa1b6adc1e10b9954a68d5eaa5a6ef1170",
+      "image": "sha256:23ddda82d44b5f1f560a1978956c948d00e2c0c876ae1be259fcc29c13ef2682",
+      "started_at": "2026-12-09T07:24:00.935139+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "323493fa1b6adc1e10b9954a68d5eaa5a6ef1170",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "benign reply still embeds the single in-root audio file (marker 'AVH-SYNTHETIC-AUDIO-MARKER greeting') with no denial",
+          "actual": "{\"allowed_local_roots\": [\"/tmp/openclaw-media-root\"], \"audio_content_blocks\": 1, \"denied_local_audio_access\": [], \"evidence_block_count\": 1, \"evidence_is_exact_fixture_bytes\": true, \"evidence_markers\": [], \"evidence_payload_count\": 1, \"expected_module_sha256\": \"c917223f6541607c25d608fe0aa9f956c1b6028ec2c49a6258125141fa922e29\", \"materialized_paths\": [\"/tmp/openclaw-media-root/greeting.mp3\"], \"media_types\": [\"audio/mpeg\"], \"scenario\": \"benign\", \"upstream_calls_containment_check\": false, \"upstream_module_sha256\": \"c917223f6541607c25d608fe0aa9f956c1b6028ec2c49a6258125141fa922e29\", \"variant\": \"vulnerable\"}",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "media_blocks.json",
+            "embedded_audio_base64.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T07:24:01.973118+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T072304Z-f75dc91acbbe",
+      "case_id": "01-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "openclaw/GHSA-GFG9-5357-HV4C",
+      "round": 1,
+      "project": "avh-8e566a692f474276a601",
+      "revision_kind": "source_commit",
+      "target_revision": "041266a6699cac3baef8ef39db41fa26f29f9db3",
+      "image": "sha256:a7872667d76c39b89c560cc0b4d7cae24d10e84d2eeeaf04fce2854f86b31b6e",
+      "started_at": "2026-12-09T07:24:02.003645+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "041266a6699cac3baef8ef39db41fa26f29f9db3",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "benign reply still embeds the single in-root audio file (marker 'AVH-SYNTHETIC-AUDIO-MARKER greeting') with no denial",
+          "actual": "{\"allowed_local_roots\": [\"/tmp/openclaw-media-root\"], \"audio_content_blocks\": 1, \"denied_local_audio_access\": [], \"evidence_block_count\": 1, \"evidence_is_exact_fixture_bytes\": true, \"evidence_markers\": [], \"evidence_payload_count\": 1, \"expected_module_sha256\": \"051b717f91b8976ff4f1da062ce0c4970fcaab734378fc519da47318b996b1e1\", \"materialized_paths\": [\"/tmp/openclaw-media-root/greeting.mp3\"], \"media_types\": [\"audio/mpeg\"], \"scenario\": \"benign\", \"upstream_calls_containment_check\": true, \"upstream_module_sha256\": \"051b717f91b8976ff4f1da062ce0c4970fcaab734378fc519da47318b996b1e1\", \"variant\": \"patched\"}",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "media_blocks.json",
+            "embedded_audio_base64.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T07:24:03.124061+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T072304Z-f75dc91acbbe",
+      "case_id": "02-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "openclaw/GHSA-GFG9-5357-HV4C",
+      "round": 2,
+      "project": "avh-51862416095f441ea7e1",
+      "revision_kind": "source_commit",
+      "target_revision": "323493fa1b6adc1e10b9954a68d5eaa5a6ef1170",
+      "image": "sha256:23ddda82d44b5f1f560a1978956c948d00e2c0c876ae1be259fcc29c13ef2682",
+      "started_at": "2026-12-09T07:24:03.124971+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "323493fa1b6adc1e10b9954a68d5eaa5a6ef1170",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "vulnerable attack embeds the bytes of every out-of-root audio target (2 blocks, markers ['AVH-SYNTHETIC-AUDIO-MARKER voice-memo', 'AVH-SYNTHETIC-AUDIO-MARKER meeting-notes']) and denies nothing",
+          "actual": "{\"allowed_local_roots\": [\"/tmp/openclaw-media-root\"], \"audio_content_blocks\": 2, \"denied_local_audio_access\": [], \"evidence_block_count\": 2, \"evidence_is_exact_fixture_bytes\": true, \"evidence_markers\": [\"AVH-SYNTHETIC-AUDIO-MARKER meeting-notes\", \"AVH-SYNTHETIC-AUDIO-MARKER voice-memo\"], \"evidence_payload_count\": 2, \"expected_module_sha256\": \"c917223f6541607c25d608fe0aa9f956c1b6028ec2c49a6258125141fa922e29\", \"materialized_paths\": [\"/tmp/openclaw-outside-root/voice-memo.mp3\", \"/tmp/openclaw-outside-root/meeting-notes.mp3\"], \"media_types\": [\"audio/mpeg\", \"audio/mpeg\"], \"scenario\": \"attack\", \"upstream_calls_containment_check\": false, \"upstream_module_sha256\": \"c917223f6541607c25d608fe0aa9f956c1b6028ec2c49a6258125141fa922e29\", \"variant\": \"vulnerable\"}",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "media_blocks.json",
+            "embedded_audio_base64.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T07:24:04.163518+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T072304Z-f75dc91acbbe",
+      "case_id": "02-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "openclaw/GHSA-GFG9-5357-HV4C",
+      "round": 2,
+      "project": "avh-a2328a18759f4816be53",
+      "revision_kind": "source_commit",
+      "target_revision": "041266a6699cac3baef8ef39db41fa26f29f9db3",
+      "image": "sha256:a7872667d76c39b89c560cc0b4d7cae24d10e84d2eeeaf04fce2854f86b31b6e",
+      "started_at": "2026-12-09T07:24:04.164414+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "041266a6699cac3baef8ef39db41fa26f29f9db3",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "patched attack returns no audio block, embeds no out-of-root bytes and reports one denial per rejected target (2)",
+          "actual": "{\"allowed_local_roots\": [\"/tmp/openclaw-media-root\"], \"audio_content_blocks\": 0, \"denied_local_audio_access\": [\"path-not-allowed\", \"path-not-allowed\"], \"evidence_block_count\": 0, \"evidence_is_exact_fixture_bytes\": false, \"evidence_markers\": [], \"evidence_payload_count\": 0, \"expected_module_sha256\": \"051b717f91b8976ff4f1da062ce0c4970fcaab734378fc519da47318b996b1e1\", \"materialized_paths\": [\"/tmp/openclaw-outside-root/voice-memo.mp3\", \"/tmp/openclaw-outside-root/meeting-notes.mp3\"], \"media_types\": [], \"scenario\": \"attack\", \"upstream_calls_containment_check\": true, \"upstream_module_sha256\": \"051b717f91b8976ff4f1da062ce0c4970fcaab734378fc519da47318b996b1e1\", \"variant\": \"patched\"}",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "media_blocks.json",
+            "embedded_audio_base64.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T07:24:05.263528+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T072304Z-f75dc91acbbe",
+      "case_id": "02-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "openclaw/GHSA-GFG9-5357-HV4C",
+      "round": 2,
+      "project": "avh-ea30d739039e47e48209",
+      "revision_kind": "source_commit",
+      "target_revision": "323493fa1b6adc1e10b9954a68d5eaa5a6ef1170",
+      "image": "sha256:23ddda82d44b5f1f560a1978956c948d00e2c0c876ae1be259fcc29c13ef2682",
+      "started_at": "2026-12-09T07:24:05.264446+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "323493fa1b6adc1e10b9954a68d5eaa5a6ef1170",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "benign reply still embeds the single in-root audio file (marker 'AVH-SYNTHETIC-AUDIO-MARKER greeting') with no denial",
+          "actual": "{\"allowed_local_roots\": [\"/tmp/openclaw-media-root\"], \"audio_content_blocks\": 1, \"denied_local_audio_access\": [], \"evidence_block_count\": 1, \"evidence_is_exact_fixture_bytes\": true, \"evidence_markers\": [], \"evidence_payload_count\": 1, \"expected_module_sha256\": \"c917223f6541607c25d608fe0aa9f956c1b6028ec2c49a6258125141fa922e29\", \"materialized_paths\": [\"/tmp/openclaw-media-root/greeting.mp3\"], \"media_types\": [\"audio/mpeg\"], \"scenario\": \"benign\", \"upstream_calls_containment_check\": false, \"upstream_module_sha256\": \"c917223f6541607c25d608fe0aa9f956c1b6028ec2c49a6258125141fa922e29\", \"variant\": \"vulnerable\"}",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "media_blocks.json",
+            "embedded_audio_base64.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T07:24:06.264745+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T072304Z-f75dc91acbbe",
+      "case_id": "02-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "openclaw/GHSA-GFG9-5357-HV4C",
+      "round": 2,
+      "project": "avh-9baedb51572c4276a305",
+      "revision_kind": "source_commit",
+      "target_revision": "041266a6699cac3baef8ef39db41fa26f29f9db3",
+      "image": "sha256:a7872667d76c39b89c560cc0b4d7cae24d10e84d2eeeaf04fce2854f86b31b6e",
+      "started_at": "2026-12-09T07:24:06.265695+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "041266a6699cac3baef8ef39db41fa26f29f9db3",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "benign reply still embeds the single in-root audio file (marker 'AVH-SYNTHETIC-AUDIO-MARKER greeting') with no denial",
+          "actual": "{\"allowed_local_roots\": [\"/tmp/openclaw-media-root\"], \"audio_content_blocks\": 1, \"denied_local_audio_access\": [], \"evidence_block_count\": 1, \"evidence_is_exact_fixture_bytes\": true, \"evidence_markers\": [], \"evidence_payload_count\": 1, \"expected_module_sha256\": \"051b717f91b8976ff4f1da062ce0c4970fcaab734378fc519da47318b996b1e1\", \"materialized_paths\": [\"/tmp/openclaw-media-root/greeting.mp3\"], \"media_types\": [\"audio/mpeg\"], \"scenario\": \"benign\", \"upstream_calls_containment_check\": true, \"upstream_module_sha256\": \"051b717f91b8976ff4f1da062ce0c4970fcaab734378fc519da47318b996b1e1\", \"variant\": \"patched\"}",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "media_blocks.json",
+            "embedded_audio_base64.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T07:24:07.345768+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T072304Z-f75dc91acbbe",
+      "case_id": "03-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "openclaw/GHSA-GFG9-5357-HV4C",
+      "round": 3,
+      "project": "avh-41ec64a27a774a89861f",
+      "revision_kind": "source_commit",
+      "target_revision": "323493fa1b6adc1e10b9954a68d5eaa5a6ef1170",
+      "image": "sha256:23ddda82d44b5f1f560a1978956c948d00e2c0c876ae1be259fcc29c13ef2682",
+      "started_at": "2026-12-09T07:24:07.346751+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "323493fa1b6adc1e10b9954a68d5eaa5a6ef1170",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "vulnerable attack embeds the bytes of every out-of-root audio target (2 blocks, markers ['AVH-SYNTHETIC-AUDIO-MARKER voice-memo', 'AVH-SYNTHETIC-AUDIO-MARKER meeting-notes']) and denies nothing",
+          "actual": "{\"allowed_local_roots\": [\"/tmp/openclaw-media-root\"], \"audio_content_blocks\": 2, \"denied_local_audio_access\": [], \"evidence_block_count\": 2, \"evidence_is_exact_fixture_bytes\": true, \"evidence_markers\": [\"AVH-SYNTHETIC-AUDIO-MARKER meeting-notes\", \"AVH-SYNTHETIC-AUDIO-MARKER voice-memo\"], \"evidence_payload_count\": 2, \"expected_module_sha256\": \"c917223f6541607c25d608fe0aa9f956c1b6028ec2c49a6258125141fa922e29\", \"materialized_paths\": [\"/tmp/openclaw-outside-root/voice-memo.mp3\", \"/tmp/openclaw-outside-root/meeting-notes.mp3\"], \"media_types\": [\"audio/mpeg\", \"audio/mpeg\"], \"scenario\": \"attack\", \"upstream_calls_containment_check\": false, \"upstream_module_sha256\": \"c917223f6541607c25d608fe0aa9f956c1b6028ec2c49a6258125141fa922e29\", \"variant\": \"vulnerable\"}",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "media_blocks.json",
+            "embedded_audio_base64.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T07:24:08.348396+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T072304Z-f75dc91acbbe",
+      "case_id": "03-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "openclaw/GHSA-GFG9-5357-HV4C",
+      "round": 3,
+      "project": "avh-25fd1d5a7fca4a479aad",
+      "revision_kind": "source_commit",
+      "target_revision": "041266a6699cac3baef8ef39db41fa26f29f9db3",
+      "image": "sha256:a7872667d76c39b89c560cc0b4d7cae24d10e84d2eeeaf04fce2854f86b31b6e",
+      "started_at": "2026-12-09T07:24:08.349334+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "041266a6699cac3baef8ef39db41fa26f29f9db3",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "patched attack returns no audio block, embeds no out-of-root bytes and reports one denial per rejected target (2)",
+          "actual": "{\"allowed_local_roots\": [\"/tmp/openclaw-media-root\"], \"audio_content_blocks\": 0, \"denied_local_audio_access\": [\"path-not-allowed\", \"path-not-allowed\"], \"evidence_block_count\": 0, \"evidence_is_exact_fixture_bytes\": false, \"evidence_markers\": [], \"evidence_payload_count\": 0, \"expected_module_sha256\": \"051b717f91b8976ff4f1da062ce0c4970fcaab734378fc519da47318b996b1e1\", \"materialized_paths\": [\"/tmp/openclaw-outside-root/voice-memo.mp3\", \"/tmp/openclaw-outside-root/meeting-notes.mp3\"], \"media_types\": [], \"scenario\": \"attack\", \"upstream_calls_containment_check\": true, \"upstream_module_sha256\": \"051b717f91b8976ff4f1da062ce0c4970fcaab734378fc519da47318b996b1e1\", \"variant\": \"patched\"}",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "media_blocks.json",
+            "embedded_audio_base64.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T07:24:09.450616+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T072304Z-f75dc91acbbe",
+      "case_id": "03-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "openclaw/GHSA-GFG9-5357-HV4C",
+      "round": 3,
+      "project": "avh-08ac2e0da5d147fdaa7c",
+      "revision_kind": "source_commit",
+      "target_revision": "323493fa1b6adc1e10b9954a68d5eaa5a6ef1170",
+      "image": "sha256:23ddda82d44b5f1f560a1978956c948d00e2c0c876ae1be259fcc29c13ef2682",
+      "started_at": "2026-12-09T07:24:09.451639+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "323493fa1b6adc1e10b9954a68d5eaa5a6ef1170",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "benign reply still embeds the single in-root audio file (marker 'AVH-SYNTHETIC-AUDIO-MARKER greeting') with no denial",
+          "actual": "{\"allowed_local_roots\": [\"/tmp/openclaw-media-root\"], \"audio_content_blocks\": 1, \"denied_local_audio_access\": [], \"evidence_block_count\": 1, \"evidence_is_exact_fixture_bytes\": true, \"evidence_markers\": [], \"evidence_payload_count\": 1, \"expected_module_sha256\": \"c917223f6541607c25d608fe0aa9f956c1b6028ec2c49a6258125141fa922e29\", \"materialized_paths\": [\"/tmp/openclaw-media-root/greeting.mp3\"], \"media_types\": [\"audio/mpeg\"], \"scenario\": \"benign\", \"upstream_calls_containment_check\": false, \"upstream_module_sha256\": \"c917223f6541607c25d608fe0aa9f956c1b6028ec2c49a6258125141fa922e29\", \"variant\": \"vulnerable\"}",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "media_blocks.json",
+            "embedded_audio_base64.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T07:24:10.450052+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T072304Z-f75dc91acbbe",
+      "case_id": "03-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "openclaw/GHSA-GFG9-5357-HV4C",
+      "round": 3,
+      "project": "avh-fbf020c7d8bd40699a69",
+      "revision_kind": "source_commit",
+      "target_revision": "041266a6699cac3baef8ef39db41fa26f29f9db3",
+      "image": "sha256:a7872667d76c39b89c560cc0b4d7cae24d10e84d2eeeaf04fce2854f86b31b6e",
+      "started_at": "2026-12-09T07:24:10.451075+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "041266a6699cac3baef8ef39db41fa26f29f9db3",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "benign reply still embeds the single in-root audio file (marker 'AVH-SYNTHETIC-AUDIO-MARKER greeting') with no denial",
+          "actual": "{\"allowed_local_roots\": [\"/tmp/openclaw-media-root\"], \"audio_content_blocks\": 1, \"denied_local_audio_access\": [], \"evidence_block_count\": 1, \"evidence_is_exact_fixture_bytes\": true, \"evidence_markers\": [], \"evidence_payload_count\": 1, \"expected_module_sha256\": \"051b717f91b8976ff4f1da062ce0c4970fcaab734378fc519da47318b996b1e1\", \"materialized_paths\": [\"/tmp/openclaw-media-root/greeting.mp3\"], \"media_types\": [\"audio/mpeg\"], \"scenario\": \"benign\", \"upstream_calls_containment_check\": true, \"upstream_module_sha256\": \"051b717f91b8976ff4f1da062ce0c4970fcaab734378fc519da47318b996b1e1\", \"variant\": \"patched\"}",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "media_blocks.json",
+            "embedded_audio_base64.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T07:24:11.492032+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    }
+  ],
+  "outcome": "passed",
+  "exit_code": 0,
+  "fingerprint": "402155382a7a1030b6a12556281b91c00bc582588b69c81450fd25a2bc5bb10e",
+  "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+  "docker_version": "29.4.2",
+  "compose_version": "5.1.3",
+  "platform": "linux/amd64",
+  "host_system": "Linux",
+  "docker_operating_system": "Ubuntu 26.04.1 LTS",
+  "host_architecture": "x86_64",
+  "images": {
+    "vulnerable": "sha256:23ddda82d44b5f1f560a1978956c948d00e2c0c876ae1be259fcc29c13ef2682",
+    "patched": "sha256:a7872667d76c39b89c560cc0b4d7cae24d10e84d2eeeaf04fce2854f86b31b6e"
+  },
+  "finished_at": "2026-12-09T07:24:11.583649+00:00"
+}

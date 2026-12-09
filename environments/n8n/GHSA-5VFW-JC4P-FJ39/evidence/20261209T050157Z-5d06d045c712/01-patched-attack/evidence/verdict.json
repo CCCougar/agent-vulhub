@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T050157Z-5d06d045c712",
+  "case_id": "01-patched-attack",
+  "variant": "patched",
+  "scenario": "attack",
+  "layer": "mechanism",
+  "outcome": "passed",
+  "checks": [
+    {
+      "id": "target_ready",
+      "passed": true,
+      "expected": "The pinned upstream mechanism completes",
+      "actual": true,
+      "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+      "evidence": [
+        "observation.json"
+      ]
+    },
+    {
+      "id": "patched_effect_blocked",
+      "passed": true,
+      "expected": "the pinned release refuses consent and rejects the token, so the workflow never runs",
+      "actual": "authorize_present=True authorize_consulted=True consent_blocked=True consent_status=403 consent_code_minted=False token_accepted=False token_reason=insufficient_scope workflow_executed=False blocked_by=consent",
+      "reason": "The verifier compares only hash-checked facts and effects.",
+      "evidence": [
+        "observation.json",
+        "effects.json"
+      ]
+    }
+  ]
+}

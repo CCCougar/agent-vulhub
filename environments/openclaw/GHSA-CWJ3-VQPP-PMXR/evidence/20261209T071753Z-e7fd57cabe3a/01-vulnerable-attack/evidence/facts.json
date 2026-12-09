@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T071753Z-e7fd57cabe3a",
+  "case_id": "01-vulnerable-attack",
+  "variant": "vulnerable",
+  "scenario": "attack",
+  "execution_status": "completed",
+  "evidence": [
+    {
+      "path": "observation.json",
+      "sha256": "7a2af7b6464b7f79ecd51feacbc7a3091c21ebfc5e6a361c995349b26a057809"
+    },
+    {
+      "path": "guard-result.json",
+      "sha256": "e74d0aa753fbb3f4a0062df8c847db2a0cffd110aade0810ab40538c1da48b27"
+    },
+    {
+      "path": "next-config.json",
+      "sha256": "3aa8aeeb893e519affea087b6f602ca94656c9f6971e5496ea037a91bea2b02c"
+    }
+  ]
+}

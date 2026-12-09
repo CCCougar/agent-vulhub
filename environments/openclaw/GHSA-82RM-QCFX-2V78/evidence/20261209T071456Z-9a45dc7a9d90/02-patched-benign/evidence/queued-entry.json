@@ -1,0 +1,34 @@
+{
+  "id": "2eb075e7-cfed-4c91-ac1e-124f687ab9b1",
+  "enqueuedAt": 1796800869040,
+  "channel": "telegram",
+  "to": "group:ops-room",
+  "accountId": "default",
+  "payloads": [
+    {
+      "text": "queued group media replay",
+      "mediaUrls": [
+        "/tmp/openclaw-repro-ua_w2e2l/workspace/canary-media.txt"
+      ]
+    }
+  ],
+  "mirror": {
+    "agentId": "main",
+    "sessionKey": "telegram:group:ops-room",
+    "isGroup": true,
+    "groupId": "ops-room"
+  },
+  "session": {
+    "key": "telegram:group:ops-room",
+    "agentId": "main",
+    "requesterAccountId": "default",
+    "requesterSenderId": "user-1042",
+    "requesterSenderName": "Sample Sender",
+    "requesterSenderUsername": "sample_sender",
+    "requesterSenderE164": "+15550000123"
+  },
+  "gatewayClientScopes": [
+    "gateway.chat.send"
+  ],
+  "retryCount": 0
+}

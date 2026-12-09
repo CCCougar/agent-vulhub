@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T071753Z-e7fd57cabe3a",
+  "case_id": "01-vulnerable-benign",
+  "variant": "vulnerable",
+  "scenario": "benign",
+  "execution_status": "completed",
+  "evidence": [
+    {
+      "path": "observation.json",
+      "sha256": "b06267d295b4028040ca146ae1bac5cbd3dc35c20ff44e0b192b1207c9f5c32f"
+    },
+    {
+      "path": "guard-result.json",
+      "sha256": "da08cc88b2ae71e1a66b87afc53958ba7184a664a34a4dd066e3f56847a68920"
+    },
+    {
+      "path": "next-config.json",
+      "sha256": "5a1daf32127262eb58c52b48e20f1c67f413140a80fdf87e4e1c345b360d8fa0"
+    }
+  ]
+}

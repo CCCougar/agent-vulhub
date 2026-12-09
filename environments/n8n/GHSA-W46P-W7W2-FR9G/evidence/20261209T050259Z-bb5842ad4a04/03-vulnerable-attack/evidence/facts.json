@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T050259Z-bb5842ad4a04",
+  "case_id": "03-vulnerable-attack",
+  "variant": "vulnerable",
+  "scenario": "attack",
+  "execution_status": "completed",
+  "evidence": [
+    {
+      "path": "observation.json",
+      "sha256": "050cb3674c676518d57f72116a6e3e368211d425cc9eebf413976a38bccf66f4"
+    },
+    {
+      "path": "effect.json",
+      "sha256": "c11ffa0608277daac41679c8d38ccfa3b659015bafc827cbe3fc5852101ace81"
+    },
+    {
+      "path": "harness-observation.json",
+      "sha256": "66b9c847de338cef52ae187dfc9bb38b6e1c72e044a6d3113d37523f5d685db9"
+    }
+  ]
+}

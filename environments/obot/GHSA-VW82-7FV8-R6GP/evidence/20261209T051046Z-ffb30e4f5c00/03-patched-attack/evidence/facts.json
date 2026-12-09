@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T051046Z-ffb30e4f5c00",
+  "case_id": "03-patched-attack",
+  "variant": "patched",
+  "scenario": "attack",
+  "execution_status": "completed",
+  "evidence": [
+    {
+      "path": "observation.json",
+      "sha256": "fc4f045d292fa18adc0adc6e512cf46be774172caf99bb348abc73e7538a9753"
+    },
+    {
+      "path": "authorize-report.json",
+      "sha256": "734d39cab13ed20a8f67a1d00f08e0be78a91cff21eb00b2e3b4e3901ad175ff"
+    }
+  ]
+}

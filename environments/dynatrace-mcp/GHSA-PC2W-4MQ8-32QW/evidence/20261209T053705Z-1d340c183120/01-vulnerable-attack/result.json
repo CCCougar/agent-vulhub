@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T053705Z-1d340c183120",
+  "case_id": "01-vulnerable-attack",
+  "variant": "vulnerable",
+  "scenario": "attack",
+  "layer": "mechanism",
+  "environment_id": "dynatrace-mcp/GHSA-PC2W-4MQ8-32QW",
+  "round": 1,
+  "project": "avh-843bdf4bd4ae4f9980f1",
+  "revision_kind": "source_commit",
+  "target_revision": "c8e0220b0694fbe246091102061fba57bf058577",
+  "image": "sha256:7ec1d42061ab152425cf190bd6afad5e4d68cb34cafad9e8e104ff270f614090",
+  "started_at": "2026-12-09T05:37:26.200315+00:00",
+  "outcome": "passed",
+  "cleaned": true,
+  "platform": "linux/amd64",
+  "toolchain": {
+    "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+    "docker_version": "29.4.2",
+    "compose_version": "5.1.3"
+  },
+  "exit_code": 0,
+  "source_commit": "c8e0220b0694fbe246091102061fba57bf058577",
+  "checks": [
+    {
+      "id": "target_ready",
+      "passed": true,
+      "expected": "The pinned upstream mechanism completes",
+      "actual": true,
+      "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+      "evidence": [
+        "observation.json"
+      ]
+    },
+    {
+      "id": "vulnerable_effect_observed",
+      "passed": true,
+      "expected": "The vulnerable build POSTs the attacker-controlled notebook (marker and name) to /platform/document/v1/documents without any human approval.",
+      "actual": "document_requests=1, marker_persisted=True, notebook_name_persisted=True, approval_requests=0, tool_result='Document created successfully: https://abc12345.apps.dynatrace.com/ui/apps/dynatrace.notebooks/notebook/notebook-6f1c2b7a9d0e4351'",
+      "reason": "The verifier compares only hash-checked facts and effects.",
+      "evidence": [
+        "observation.json",
+        "mock_requests.json",
+        "tool_exchange.json",
+        "server_stderr.txt"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-09T05:37:27.679286+00:00",
+  "logs": [
+    "0001-compose_config.stderr.log",
+    "0001-compose_config.stdout.log",
+    "0002-compose_up.stderr.log",
+    "0002-compose_up.stdout.log",
+    "0003-compose_up.stderr.log",
+    "0003-compose_up.stdout.log",
+    "0004-setup.stderr.log",
+    "0004-setup.stdout.log",
+    "0005-reproduce.stderr.log",
+    "0005-reproduce.stdout.log",
+    "0006-verify.stderr.log",
+    "0006-verify.stdout.log",
+    "0007-collect.stderr.log",
+    "0007-collect.stdout.log",
+    "0008-collect.stderr.log",
+    "0008-collect.stdout.log",
+    "0009-cleanup.stderr.log",
+    "0009-cleanup.stdout.log"
+  ]
+}

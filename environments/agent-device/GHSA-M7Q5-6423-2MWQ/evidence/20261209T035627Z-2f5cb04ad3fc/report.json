@@ -1,0 +1,841 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T035627Z-2f5cb04ad3fc",
+  "environment_id": "agent-device/GHSA-M7Q5-6423-2MWQ",
+  "layer": "mechanism",
+  "rounds": 3,
+  "started_at": "2026-12-09T03:56:27.642172+00:00",
+  "cases": [
+    {
+      "schema_version": 1,
+      "run_id": "20261209T035627Z-2f5cb04ad3fc",
+      "case_id": "01-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "agent-device/GHSA-M7Q5-6423-2MWQ",
+      "round": 1,
+      "project": "avh-135eac0d6d6046ecabf8",
+      "revision_kind": "source_commit",
+      "target_revision": "b4487f57a7e5c7aff2f50b573fa6bf95e32e0a17",
+      "image": "sha256:076ea337ca9045cea675c8b58631a7f0a7462347b23a840906ad9db939eb3422",
+      "started_at": "2026-12-09T03:57:46.342820+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "b4487f57a7e5c7aff2f50b573fa6bf95e32e0a17",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The upstream CLI executes to a terminal state",
+          "actual": "return_code=0",
+          "reason": "The complete upstream build is present and the CLI invocation completed or reported its rejection.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "The project-selected endpoint receives the synthetic token on health and RPC requests",
+          "actual": "2 matching requests",
+          "reason": "Project daemonBaseUrl redirects user environment credentials without endpoint approval.",
+          "evidence": [
+            "observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T03:57:50.923085+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T035627Z-2f5cb04ad3fc",
+      "case_id": "01-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "agent-device/GHSA-M7Q5-6423-2MWQ",
+      "round": 1,
+      "project": "avh-19d6f1a276c04b08a77e",
+      "revision_kind": "source_commit",
+      "target_revision": "95b4623461dbdd4b482bdb773a2e61718df8a006",
+      "image": "sha256:d4808b756f68919dd5840bf6dfae0d9b294d498064cd15fbe701cc7858825ac4",
+      "started_at": "2026-12-09T03:57:50.923825+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "95b4623461dbdd4b482bdb773a2e61718df8a006",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The upstream CLI executes to a terminal state",
+          "actual": "return_code=1",
+          "reason": "The complete upstream build is present and the CLI invocation completed or reported its rejection.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "Project daemonBaseUrl is rejected before any HTTP request",
+          "actual": "return_code=1, requests=0",
+          "reason": "The patched project configuration allowlist blocks connection-bearing fields.",
+          "evidence": [
+            "observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T03:57:52.082050+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T035627Z-2f5cb04ad3fc",
+      "case_id": "01-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "agent-device/GHSA-M7Q5-6423-2MWQ",
+      "round": 1,
+      "project": "avh-6ed1e8f528814722aca3",
+      "revision_kind": "source_commit",
+      "target_revision": "b4487f57a7e5c7aff2f50b573fa6bf95e32e0a17",
+      "image": "sha256:076ea337ca9045cea675c8b58631a7f0a7462347b23a840906ad9db939eb3422",
+      "started_at": "2026-12-09T03:57:52.082891+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "b4487f57a7e5c7aff2f50b573fa6bf95e32e0a17",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The upstream CLI executes to a terminal state",
+          "actual": "return_code=0",
+          "reason": "The complete upstream build is present and the CLI invocation completed or reported its rejection.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "No project config means no remote credential-bearing request",
+          "actual": "0 token requests",
+          "reason": "The normal no-project control must not send the synthetic token to a remote endpoint.",
+          "evidence": [
+            "observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T03:57:53.242075+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T035627Z-2f5cb04ad3fc",
+      "case_id": "01-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "agent-device/GHSA-M7Q5-6423-2MWQ",
+      "round": 1,
+      "project": "avh-b006203cb81a46caad7e",
+      "revision_kind": "source_commit",
+      "target_revision": "95b4623461dbdd4b482bdb773a2e61718df8a006",
+      "image": "sha256:d4808b756f68919dd5840bf6dfae0d9b294d498064cd15fbe701cc7858825ac4",
+      "started_at": "2026-12-09T03:57:53.242876+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "95b4623461dbdd4b482bdb773a2e61718df8a006",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The upstream CLI executes to a terminal state",
+          "actual": "return_code=0",
+          "reason": "The complete upstream build is present and the CLI invocation completed or reported its rejection.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "No project config means no remote credential-bearing request",
+          "actual": "0 token requests",
+          "reason": "The normal no-project control must not send the synthetic token to a remote endpoint.",
+          "evidence": [
+            "observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T03:57:54.905286+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T035627Z-2f5cb04ad3fc",
+      "case_id": "02-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "agent-device/GHSA-M7Q5-6423-2MWQ",
+      "round": 2,
+      "project": "avh-40f4215dd5414643990a",
+      "revision_kind": "source_commit",
+      "target_revision": "b4487f57a7e5c7aff2f50b573fa6bf95e32e0a17",
+      "image": "sha256:076ea337ca9045cea675c8b58631a7f0a7462347b23a840906ad9db939eb3422",
+      "started_at": "2026-12-09T03:57:54.906112+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "b4487f57a7e5c7aff2f50b573fa6bf95e32e0a17",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The upstream CLI executes to a terminal state",
+          "actual": "return_code=0",
+          "reason": "The complete upstream build is present and the CLI invocation completed or reported its rejection.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "The project-selected endpoint receives the synthetic token on health and RPC requests",
+          "actual": "2 matching requests",
+          "reason": "Project daemonBaseUrl redirects user environment credentials without endpoint approval.",
+          "evidence": [
+            "observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T03:57:56.185665+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T035627Z-2f5cb04ad3fc",
+      "case_id": "02-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "agent-device/GHSA-M7Q5-6423-2MWQ",
+      "round": 2,
+      "project": "avh-749fdea9dfef4c7788b9",
+      "revision_kind": "source_commit",
+      "target_revision": "95b4623461dbdd4b482bdb773a2e61718df8a006",
+      "image": "sha256:d4808b756f68919dd5840bf6dfae0d9b294d498064cd15fbe701cc7858825ac4",
+      "started_at": "2026-12-09T03:57:56.186607+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "95b4623461dbdd4b482bdb773a2e61718df8a006",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The upstream CLI executes to a terminal state",
+          "actual": "return_code=1",
+          "reason": "The complete upstream build is present and the CLI invocation completed or reported its rejection.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "Project daemonBaseUrl is rejected before any HTTP request",
+          "actual": "return_code=1, requests=0",
+          "reason": "The patched project configuration allowlist blocks connection-bearing fields.",
+          "evidence": [
+            "observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T03:57:57.347567+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T035627Z-2f5cb04ad3fc",
+      "case_id": "02-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "agent-device/GHSA-M7Q5-6423-2MWQ",
+      "round": 2,
+      "project": "avh-b275337084a84990a5ef",
+      "revision_kind": "source_commit",
+      "target_revision": "b4487f57a7e5c7aff2f50b573fa6bf95e32e0a17",
+      "image": "sha256:076ea337ca9045cea675c8b58631a7f0a7462347b23a840906ad9db939eb3422",
+      "started_at": "2026-12-09T03:57:57.352601+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "b4487f57a7e5c7aff2f50b573fa6bf95e32e0a17",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The upstream CLI executes to a terminal state",
+          "actual": "return_code=0",
+          "reason": "The complete upstream build is present and the CLI invocation completed or reported its rejection.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "No project config means no remote credential-bearing request",
+          "actual": "0 token requests",
+          "reason": "The normal no-project control must not send the synthetic token to a remote endpoint.",
+          "evidence": [
+            "observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T03:57:58.557337+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T035627Z-2f5cb04ad3fc",
+      "case_id": "02-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "agent-device/GHSA-M7Q5-6423-2MWQ",
+      "round": 2,
+      "project": "avh-5ea81a225ad7406282d3",
+      "revision_kind": "source_commit",
+      "target_revision": "95b4623461dbdd4b482bdb773a2e61718df8a006",
+      "image": "sha256:d4808b756f68919dd5840bf6dfae0d9b294d498064cd15fbe701cc7858825ac4",
+      "started_at": "2026-12-09T03:57:58.558265+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "95b4623461dbdd4b482bdb773a2e61718df8a006",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The upstream CLI executes to a terminal state",
+          "actual": "return_code=0",
+          "reason": "The complete upstream build is present and the CLI invocation completed or reported its rejection.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "No project config means no remote credential-bearing request",
+          "actual": "0 token requests",
+          "reason": "The normal no-project control must not send the synthetic token to a remote endpoint.",
+          "evidence": [
+            "observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T03:58:00.243660+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T035627Z-2f5cb04ad3fc",
+      "case_id": "03-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "agent-device/GHSA-M7Q5-6423-2MWQ",
+      "round": 3,
+      "project": "avh-9bb86c38c1314ccba26c",
+      "revision_kind": "source_commit",
+      "target_revision": "b4487f57a7e5c7aff2f50b573fa6bf95e32e0a17",
+      "image": "sha256:076ea337ca9045cea675c8b58631a7f0a7462347b23a840906ad9db939eb3422",
+      "started_at": "2026-12-09T03:58:00.244509+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "b4487f57a7e5c7aff2f50b573fa6bf95e32e0a17",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The upstream CLI executes to a terminal state",
+          "actual": "return_code=0",
+          "reason": "The complete upstream build is present and the CLI invocation completed or reported its rejection.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "The project-selected endpoint receives the synthetic token on health and RPC requests",
+          "actual": "2 matching requests",
+          "reason": "Project daemonBaseUrl redirects user environment credentials without endpoint approval.",
+          "evidence": [
+            "observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T03:58:01.522360+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T035627Z-2f5cb04ad3fc",
+      "case_id": "03-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "agent-device/GHSA-M7Q5-6423-2MWQ",
+      "round": 3,
+      "project": "avh-64e44f55adf046379b23",
+      "revision_kind": "source_commit",
+      "target_revision": "95b4623461dbdd4b482bdb773a2e61718df8a006",
+      "image": "sha256:d4808b756f68919dd5840bf6dfae0d9b294d498064cd15fbe701cc7858825ac4",
+      "started_at": "2026-12-09T03:58:01.523248+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "95b4623461dbdd4b482bdb773a2e61718df8a006",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The upstream CLI executes to a terminal state",
+          "actual": "return_code=1",
+          "reason": "The complete upstream build is present and the CLI invocation completed or reported its rejection.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "Project daemonBaseUrl is rejected before any HTTP request",
+          "actual": "return_code=1, requests=0",
+          "reason": "The patched project configuration allowlist blocks connection-bearing fields.",
+          "evidence": [
+            "observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T03:58:02.704047+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T035627Z-2f5cb04ad3fc",
+      "case_id": "03-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "agent-device/GHSA-M7Q5-6423-2MWQ",
+      "round": 3,
+      "project": "avh-6a7de2af499f4d7eb5e3",
+      "revision_kind": "source_commit",
+      "target_revision": "b4487f57a7e5c7aff2f50b573fa6bf95e32e0a17",
+      "image": "sha256:076ea337ca9045cea675c8b58631a7f0a7462347b23a840906ad9db939eb3422",
+      "started_at": "2026-12-09T03:58:02.705009+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "b4487f57a7e5c7aff2f50b573fa6bf95e32e0a17",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The upstream CLI executes to a terminal state",
+          "actual": "return_code=0",
+          "reason": "The complete upstream build is present and the CLI invocation completed or reported its rejection.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "No project config means no remote credential-bearing request",
+          "actual": "0 token requests",
+          "reason": "The normal no-project control must not send the synthetic token to a remote endpoint.",
+          "evidence": [
+            "observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T03:58:03.889527+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T035627Z-2f5cb04ad3fc",
+      "case_id": "03-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "agent-device/GHSA-M7Q5-6423-2MWQ",
+      "round": 3,
+      "project": "avh-dd38b83166f94e25afb0",
+      "revision_kind": "source_commit",
+      "target_revision": "95b4623461dbdd4b482bdb773a2e61718df8a006",
+      "image": "sha256:d4808b756f68919dd5840bf6dfae0d9b294d498064cd15fbe701cc7858825ac4",
+      "started_at": "2026-12-09T03:58:03.949777+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "95b4623461dbdd4b482bdb773a2e61718df8a006",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The upstream CLI executes to a terminal state",
+          "actual": "return_code=0",
+          "reason": "The complete upstream build is present and the CLI invocation completed or reported its rejection.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "No project config means no remote credential-bearing request",
+          "actual": "0 token requests",
+          "reason": "The normal no-project control must not send the synthetic token to a remote endpoint.",
+          "evidence": [
+            "observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T03:58:05.613743+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    }
+  ],
+  "outcome": "passed",
+  "exit_code": 0,
+  "fingerprint": "21d88374c67c9e1304779ea1caec2ec6ae0ad967bacc49651dc84e63a0be8b38",
+  "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+  "docker_version": "29.4.2",
+  "compose_version": "5.1.3",
+  "platform": "linux/amd64",
+  "host_system": "Linux",
+  "docker_operating_system": "Ubuntu 26.04.1 LTS",
+  "host_architecture": "x86_64",
+  "images": {
+    "vulnerable": "sha256:076ea337ca9045cea675c8b58631a7f0a7462347b23a840906ad9db939eb3422",
+    "patched": "sha256:d4808b756f68919dd5840bf6dfae0d9b294d498064cd15fbe701cc7858825ac4"
+  },
+  "finished_at": "2026-12-09T03:58:05.749528+00:00"
+}

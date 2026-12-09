@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T071753Z-e7fd57cabe3a",
+  "case_id": "01-patched-benign",
+  "variant": "patched",
+  "scenario": "benign",
+  "execution_status": "completed",
+  "evidence": [
+    {
+      "path": "observation.json",
+      "sha256": "7e341287c627c815c42620383e45ff1bd5a964f951c1a3cd0011ee8eb6053b6c"
+    },
+    {
+      "path": "guard-result.json",
+      "sha256": "e81ed986af6faf1cfebdf9e68b7cd4072f95d37dd69bd747cae991d002282eca"
+    },
+    {
+      "path": "next-config.json",
+      "sha256": "5a1daf32127262eb58c52b48e20f1c67f413140a80fdf87e4e1c345b360d8fa0"
+    }
+  ]
+}

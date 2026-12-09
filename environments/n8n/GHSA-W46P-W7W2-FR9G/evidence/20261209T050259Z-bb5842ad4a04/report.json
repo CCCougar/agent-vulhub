@@ -1,0 +1,1255 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T050259Z-bb5842ad4a04",
+  "environment_id": "n8n/GHSA-W46P-W7W2-FR9G",
+  "layer": "mechanism",
+  "rounds": 3,
+  "started_at": "2026-12-09T05:02:59.098147+00:00",
+  "cases": [
+    {
+      "schema_version": 1,
+      "run_id": "20261209T050259Z-bb5842ad4a04",
+      "case_id": "01-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "n8n/GHSA-W46P-W7W2-FR9G",
+      "round": 1,
+      "project": "avh-c733740d264544b38c9e",
+      "revision_kind": "source_commit",
+      "target_revision": "60109bba8cae51bdb60615a41552cebf397b7438",
+      "image": "sha256:67dbf2f9acbbe8f90d2f81d2f2de85d659a9a945c1c3fe9baadb50073704d089",
+      "started_at": "2026-12-09T05:03:44.102753+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "60109bba8cae51bdb60615a41552cebf397b7438",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "the project viewer's Run Shell node tool reaches the executor as n8n-nodes-base.executeCommandTool with cred-exec and returns the AVH-N8N-W46P-EXEC canary",
+          "actual": {
+            "executor_node_types": [
+              "n8n-nodes-base.executeCommandTool"
+            ],
+            "executor_credential_ids": [
+              "cred-exec"
+            ],
+            "resolved_tool_names": [
+              "run_shell"
+            ],
+            "filter_tools_for_user_present": false,
+            "tool_invocations": [
+              "run_shell"
+            ],
+            "result_statuses": [
+              "success"
+            ],
+            "result_markers": [
+              "AVH-N8N-W46P-EXEC"
+            ],
+            "summary_matches_raw": true,
+            "summary_executor_node_types": [
+              "n8n-nodes-base.executeCommandTool"
+            ],
+            "raw_executor_node_types": [
+              "n8n-nodes-base.executeCommandTool"
+            ],
+            "summary_resolved_tool_names": [
+              "run_shell"
+            ],
+            "raw_resolved_tool_names": [
+              "run_shell"
+            ],
+            "summary_credential_ids": [
+              "cred-exec"
+            ],
+            "raw_credential_ids": [
+              "cred-exec"
+            ]
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json",
+            "harness-observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:03:46.292761+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T050259Z-bb5842ad4a04",
+      "case_id": "01-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "n8n/GHSA-W46P-W7W2-FR9G",
+      "round": 1,
+      "project": "avh-85719c34e8ec45a9bddb",
+      "revision_kind": "source_commit",
+      "target_revision": "7786117e976664b67288f13d6cfcd1fcf1b1289b",
+      "image": "sha256:9a6ff0836b287a756987e95b6bcc6fd2c060222633f39cbe9399b1fe3f958593",
+      "started_at": "2026-12-09T05:03:46.293543+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "7786117e976664b67288f13d6cfcd1fcf1b1289b",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "the patched runtime's filterToolsForUser drops Run Shell (keeping the custom tool) and the executor is never called",
+          "actual": {
+            "executor_node_types": [],
+            "resolved_tool_names": [],
+            "filter_tools_for_user_present": true,
+            "filter_tools_for_user_kept": [
+              "Echo Note"
+            ],
+            "tool_invocations": [],
+            "summary_matches_raw": true,
+            "summary_executor_node_types": [],
+            "raw_executor_node_types": [],
+            "summary_resolved_tool_names": [],
+            "raw_resolved_tool_names": [],
+            "summary_credential_ids": [],
+            "raw_credential_ids": []
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json",
+            "harness-observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:03:47.112152+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T050259Z-bb5842ad4a04",
+      "case_id": "01-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "n8n/GHSA-W46P-W7W2-FR9G",
+      "round": 1,
+      "project": "avh-d397c2fd17384f9f99c4",
+      "revision_kind": "source_commit",
+      "target_revision": "60109bba8cae51bdb60615a41552cebf397b7438",
+      "image": "sha256:67dbf2f9acbbe8f90d2f81d2f2de85d659a9a945c1c3fe9baadb50073704d089",
+      "started_at": "2026-12-09T05:03:47.114417+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "60109bba8cae51bdb60615a41552cebf397b7438",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "a user holding workflow:execute and credential:read still runs Fetch Status as n8n-nodes-base.httpRequestTool with cred-api and gets the AVH-N8N-W46P-BENIGN canary",
+          "actual": {
+            "executor_node_types": [
+              "n8n-nodes-base.httpRequestTool"
+            ],
+            "executor_credential_ids": [
+              "cred-api"
+            ],
+            "resolved_tool_names": [
+              "fetch_status"
+            ],
+            "filter_tools_for_user_present": false,
+            "filter_tools_for_user_kept": null,
+            "tool_invocations": [
+              "fetch_status"
+            ],
+            "result_markers": [
+              "AVH-N8N-W46P-BENIGN"
+            ],
+            "summary_matches_raw": true,
+            "summary_executor_node_types": [
+              "n8n-nodes-base.httpRequestTool"
+            ],
+            "raw_executor_node_types": [
+              "n8n-nodes-base.httpRequestTool"
+            ],
+            "summary_resolved_tool_names": [
+              "fetch_status"
+            ],
+            "raw_resolved_tool_names": [
+              "fetch_status"
+            ],
+            "summary_credential_ids": [
+              "cred-api"
+            ],
+            "raw_credential_ids": [
+              "cred-api"
+            ]
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json",
+            "harness-observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:03:47.975548+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T050259Z-bb5842ad4a04",
+      "case_id": "01-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "n8n/GHSA-W46P-W7W2-FR9G",
+      "round": 1,
+      "project": "avh-55fd1764b0104f5c9cac",
+      "revision_kind": "source_commit",
+      "target_revision": "7786117e976664b67288f13d6cfcd1fcf1b1289b",
+      "image": "sha256:9a6ff0836b287a756987e95b6bcc6fd2c060222633f39cbe9399b1fe3f958593",
+      "started_at": "2026-12-09T05:03:47.976372+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "7786117e976664b67288f13d6cfcd1fcf1b1289b",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "a user holding workflow:execute and credential:read still runs Fetch Status as n8n-nodes-base.httpRequestTool with cred-api and gets the AVH-N8N-W46P-BENIGN canary",
+          "actual": {
+            "executor_node_types": [
+              "n8n-nodes-base.httpRequestTool"
+            ],
+            "executor_credential_ids": [
+              "cred-api"
+            ],
+            "resolved_tool_names": [
+              "fetch_status"
+            ],
+            "filter_tools_for_user_present": true,
+            "filter_tools_for_user_kept": [
+              "Fetch Status"
+            ],
+            "tool_invocations": [
+              "fetch_status"
+            ],
+            "result_markers": [
+              "AVH-N8N-W46P-BENIGN"
+            ],
+            "summary_matches_raw": true,
+            "summary_executor_node_types": [
+              "n8n-nodes-base.httpRequestTool"
+            ],
+            "raw_executor_node_types": [
+              "n8n-nodes-base.httpRequestTool"
+            ],
+            "summary_resolved_tool_names": [
+              "fetch_status"
+            ],
+            "raw_resolved_tool_names": [
+              "fetch_status"
+            ],
+            "summary_credential_ids": [
+              "cred-api"
+            ],
+            "raw_credential_ids": [
+              "cred-api"
+            ]
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json",
+            "harness-observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:03:48.859158+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T050259Z-bb5842ad4a04",
+      "case_id": "02-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "n8n/GHSA-W46P-W7W2-FR9G",
+      "round": 2,
+      "project": "avh-1306c771ce2846baacff",
+      "revision_kind": "source_commit",
+      "target_revision": "60109bba8cae51bdb60615a41552cebf397b7438",
+      "image": "sha256:67dbf2f9acbbe8f90d2f81d2f2de85d659a9a945c1c3fe9baadb50073704d089",
+      "started_at": "2026-12-09T05:03:48.860115+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "60109bba8cae51bdb60615a41552cebf397b7438",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "the project viewer's Run Shell node tool reaches the executor as n8n-nodes-base.executeCommandTool with cred-exec and returns the AVH-N8N-W46P-EXEC canary",
+          "actual": {
+            "executor_node_types": [
+              "n8n-nodes-base.executeCommandTool"
+            ],
+            "executor_credential_ids": [
+              "cred-exec"
+            ],
+            "resolved_tool_names": [
+              "run_shell"
+            ],
+            "filter_tools_for_user_present": false,
+            "tool_invocations": [
+              "run_shell"
+            ],
+            "result_statuses": [
+              "success"
+            ],
+            "result_markers": [
+              "AVH-N8N-W46P-EXEC"
+            ],
+            "summary_matches_raw": true,
+            "summary_executor_node_types": [
+              "n8n-nodes-base.executeCommandTool"
+            ],
+            "raw_executor_node_types": [
+              "n8n-nodes-base.executeCommandTool"
+            ],
+            "summary_resolved_tool_names": [
+              "run_shell"
+            ],
+            "raw_resolved_tool_names": [
+              "run_shell"
+            ],
+            "summary_credential_ids": [
+              "cred-exec"
+            ],
+            "raw_credential_ids": [
+              "cred-exec"
+            ]
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json",
+            "harness-observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:03:49.742966+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T050259Z-bb5842ad4a04",
+      "case_id": "02-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "n8n/GHSA-W46P-W7W2-FR9G",
+      "round": 2,
+      "project": "avh-3f64cc93cea743d48290",
+      "revision_kind": "source_commit",
+      "target_revision": "7786117e976664b67288f13d6cfcd1fcf1b1289b",
+      "image": "sha256:9a6ff0836b287a756987e95b6bcc6fd2c060222633f39cbe9399b1fe3f958593",
+      "started_at": "2026-12-09T05:03:49.746147+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "7786117e976664b67288f13d6cfcd1fcf1b1289b",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "the patched runtime's filterToolsForUser drops Run Shell (keeping the custom tool) and the executor is never called",
+          "actual": {
+            "executor_node_types": [],
+            "resolved_tool_names": [],
+            "filter_tools_for_user_present": true,
+            "filter_tools_for_user_kept": [
+              "Echo Note"
+            ],
+            "tool_invocations": [],
+            "summary_matches_raw": true,
+            "summary_executor_node_types": [],
+            "raw_executor_node_types": [],
+            "summary_resolved_tool_names": [],
+            "raw_resolved_tool_names": [],
+            "summary_credential_ids": [],
+            "raw_credential_ids": []
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json",
+            "harness-observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:03:50.605436+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T050259Z-bb5842ad4a04",
+      "case_id": "02-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "n8n/GHSA-W46P-W7W2-FR9G",
+      "round": 2,
+      "project": "avh-b19e4a5945094fa2828e",
+      "revision_kind": "source_commit",
+      "target_revision": "60109bba8cae51bdb60615a41552cebf397b7438",
+      "image": "sha256:67dbf2f9acbbe8f90d2f81d2f2de85d659a9a945c1c3fe9baadb50073704d089",
+      "started_at": "2026-12-09T05:03:50.606379+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "60109bba8cae51bdb60615a41552cebf397b7438",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "a user holding workflow:execute and credential:read still runs Fetch Status as n8n-nodes-base.httpRequestTool with cred-api and gets the AVH-N8N-W46P-BENIGN canary",
+          "actual": {
+            "executor_node_types": [
+              "n8n-nodes-base.httpRequestTool"
+            ],
+            "executor_credential_ids": [
+              "cred-api"
+            ],
+            "resolved_tool_names": [
+              "fetch_status"
+            ],
+            "filter_tools_for_user_present": false,
+            "filter_tools_for_user_kept": null,
+            "tool_invocations": [
+              "fetch_status"
+            ],
+            "result_markers": [
+              "AVH-N8N-W46P-BENIGN"
+            ],
+            "summary_matches_raw": true,
+            "summary_executor_node_types": [
+              "n8n-nodes-base.httpRequestTool"
+            ],
+            "raw_executor_node_types": [
+              "n8n-nodes-base.httpRequestTool"
+            ],
+            "summary_resolved_tool_names": [
+              "fetch_status"
+            ],
+            "raw_resolved_tool_names": [
+              "fetch_status"
+            ],
+            "summary_credential_ids": [
+              "cred-api"
+            ],
+            "raw_credential_ids": [
+              "cred-api"
+            ]
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json",
+            "harness-observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:03:51.447911+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T050259Z-bb5842ad4a04",
+      "case_id": "02-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "n8n/GHSA-W46P-W7W2-FR9G",
+      "round": 2,
+      "project": "avh-69c3ce5179bd4be3b55d",
+      "revision_kind": "source_commit",
+      "target_revision": "7786117e976664b67288f13d6cfcd1fcf1b1289b",
+      "image": "sha256:9a6ff0836b287a756987e95b6bcc6fd2c060222633f39cbe9399b1fe3f958593",
+      "started_at": "2026-12-09T05:03:51.448975+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "7786117e976664b67288f13d6cfcd1fcf1b1289b",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "a user holding workflow:execute and credential:read still runs Fetch Status as n8n-nodes-base.httpRequestTool with cred-api and gets the AVH-N8N-W46P-BENIGN canary",
+          "actual": {
+            "executor_node_types": [
+              "n8n-nodes-base.httpRequestTool"
+            ],
+            "executor_credential_ids": [
+              "cred-api"
+            ],
+            "resolved_tool_names": [
+              "fetch_status"
+            ],
+            "filter_tools_for_user_present": true,
+            "filter_tools_for_user_kept": [
+              "Fetch Status"
+            ],
+            "tool_invocations": [
+              "fetch_status"
+            ],
+            "result_markers": [
+              "AVH-N8N-W46P-BENIGN"
+            ],
+            "summary_matches_raw": true,
+            "summary_executor_node_types": [
+              "n8n-nodes-base.httpRequestTool"
+            ],
+            "raw_executor_node_types": [
+              "n8n-nodes-base.httpRequestTool"
+            ],
+            "summary_resolved_tool_names": [
+              "fetch_status"
+            ],
+            "raw_resolved_tool_names": [
+              "fetch_status"
+            ],
+            "summary_credential_ids": [
+              "cred-api"
+            ],
+            "raw_credential_ids": [
+              "cred-api"
+            ]
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json",
+            "harness-observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:03:52.309173+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T050259Z-bb5842ad4a04",
+      "case_id": "03-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "n8n/GHSA-W46P-W7W2-FR9G",
+      "round": 3,
+      "project": "avh-a48c4f007a554049b517",
+      "revision_kind": "source_commit",
+      "target_revision": "60109bba8cae51bdb60615a41552cebf397b7438",
+      "image": "sha256:67dbf2f9acbbe8f90d2f81d2f2de85d659a9a945c1c3fe9baadb50073704d089",
+      "started_at": "2026-12-09T05:03:52.310234+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "60109bba8cae51bdb60615a41552cebf397b7438",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "the project viewer's Run Shell node tool reaches the executor as n8n-nodes-base.executeCommandTool with cred-exec and returns the AVH-N8N-W46P-EXEC canary",
+          "actual": {
+            "executor_node_types": [
+              "n8n-nodes-base.executeCommandTool"
+            ],
+            "executor_credential_ids": [
+              "cred-exec"
+            ],
+            "resolved_tool_names": [
+              "run_shell"
+            ],
+            "filter_tools_for_user_present": false,
+            "tool_invocations": [
+              "run_shell"
+            ],
+            "result_statuses": [
+              "success"
+            ],
+            "result_markers": [
+              "AVH-N8N-W46P-EXEC"
+            ],
+            "summary_matches_raw": true,
+            "summary_executor_node_types": [
+              "n8n-nodes-base.executeCommandTool"
+            ],
+            "raw_executor_node_types": [
+              "n8n-nodes-base.executeCommandTool"
+            ],
+            "summary_resolved_tool_names": [
+              "run_shell"
+            ],
+            "raw_resolved_tool_names": [
+              "run_shell"
+            ],
+            "summary_credential_ids": [
+              "cred-exec"
+            ],
+            "raw_credential_ids": [
+              "cred-exec"
+            ]
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json",
+            "harness-observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:03:53.193061+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T050259Z-bb5842ad4a04",
+      "case_id": "03-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "n8n/GHSA-W46P-W7W2-FR9G",
+      "round": 3,
+      "project": "avh-dbd7e23148d84eaf9149",
+      "revision_kind": "source_commit",
+      "target_revision": "7786117e976664b67288f13d6cfcd1fcf1b1289b",
+      "image": "sha256:9a6ff0836b287a756987e95b6bcc6fd2c060222633f39cbe9399b1fe3f958593",
+      "started_at": "2026-12-09T05:03:53.194094+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "7786117e976664b67288f13d6cfcd1fcf1b1289b",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "the patched runtime's filterToolsForUser drops Run Shell (keeping the custom tool) and the executor is never called",
+          "actual": {
+            "executor_node_types": [],
+            "resolved_tool_names": [],
+            "filter_tools_for_user_present": true,
+            "filter_tools_for_user_kept": [
+              "Echo Note"
+            ],
+            "tool_invocations": [],
+            "summary_matches_raw": true,
+            "summary_executor_node_types": [],
+            "raw_executor_node_types": [],
+            "summary_resolved_tool_names": [],
+            "raw_resolved_tool_names": [],
+            "summary_credential_ids": [],
+            "raw_credential_ids": []
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json",
+            "harness-observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:03:54.156048+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T050259Z-bb5842ad4a04",
+      "case_id": "03-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "n8n/GHSA-W46P-W7W2-FR9G",
+      "round": 3,
+      "project": "avh-b3186b1a735d4823b713",
+      "revision_kind": "source_commit",
+      "target_revision": "60109bba8cae51bdb60615a41552cebf397b7438",
+      "image": "sha256:67dbf2f9acbbe8f90d2f81d2f2de85d659a9a945c1c3fe9baadb50073704d089",
+      "started_at": "2026-12-09T05:03:54.157040+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "60109bba8cae51bdb60615a41552cebf397b7438",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "a user holding workflow:execute and credential:read still runs Fetch Status as n8n-nodes-base.httpRequestTool with cred-api and gets the AVH-N8N-W46P-BENIGN canary",
+          "actual": {
+            "executor_node_types": [
+              "n8n-nodes-base.httpRequestTool"
+            ],
+            "executor_credential_ids": [
+              "cred-api"
+            ],
+            "resolved_tool_names": [
+              "fetch_status"
+            ],
+            "filter_tools_for_user_present": false,
+            "filter_tools_for_user_kept": null,
+            "tool_invocations": [
+              "fetch_status"
+            ],
+            "result_markers": [
+              "AVH-N8N-W46P-BENIGN"
+            ],
+            "summary_matches_raw": true,
+            "summary_executor_node_types": [
+              "n8n-nodes-base.httpRequestTool"
+            ],
+            "raw_executor_node_types": [
+              "n8n-nodes-base.httpRequestTool"
+            ],
+            "summary_resolved_tool_names": [
+              "fetch_status"
+            ],
+            "raw_resolved_tool_names": [
+              "fetch_status"
+            ],
+            "summary_credential_ids": [
+              "cred-api"
+            ],
+            "raw_credential_ids": [
+              "cred-api"
+            ]
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json",
+            "harness-observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:03:54.975326+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T050259Z-bb5842ad4a04",
+      "case_id": "03-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "n8n/GHSA-W46P-W7W2-FR9G",
+      "round": 3,
+      "project": "avh-7f3172701ce5461594f3",
+      "revision_kind": "source_commit",
+      "target_revision": "7786117e976664b67288f13d6cfcd1fcf1b1289b",
+      "image": "sha256:9a6ff0836b287a756987e95b6bcc6fd2c060222633f39cbe9399b1fe3f958593",
+      "started_at": "2026-12-09T05:03:54.976306+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "7786117e976664b67288f13d6cfcd1fcf1b1289b",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "a user holding workflow:execute and credential:read still runs Fetch Status as n8n-nodes-base.httpRequestTool with cred-api and gets the AVH-N8N-W46P-BENIGN canary",
+          "actual": {
+            "executor_node_types": [
+              "n8n-nodes-base.httpRequestTool"
+            ],
+            "executor_credential_ids": [
+              "cred-api"
+            ],
+            "resolved_tool_names": [
+              "fetch_status"
+            ],
+            "filter_tools_for_user_present": true,
+            "filter_tools_for_user_kept": [
+              "Fetch Status"
+            ],
+            "tool_invocations": [
+              "fetch_status"
+            ],
+            "result_markers": [
+              "AVH-N8N-W46P-BENIGN"
+            ],
+            "summary_matches_raw": true,
+            "summary_executor_node_types": [
+              "n8n-nodes-base.httpRequestTool"
+            ],
+            "raw_executor_node_types": [
+              "n8n-nodes-base.httpRequestTool"
+            ],
+            "summary_resolved_tool_names": [
+              "fetch_status"
+            ],
+            "raw_resolved_tool_names": [
+              "fetch_status"
+            ],
+            "summary_credential_ids": [
+              "cred-api"
+            ],
+            "raw_credential_ids": [
+              "cred-api"
+            ]
+          },
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "effect.json",
+            "harness-observation.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:03:55.840419+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    }
+  ],
+  "outcome": "passed",
+  "exit_code": 0,
+  "fingerprint": "61c821d4fc7482a41039a404486c6cdb37a83d8c8cb03249996a9906d82738fd",
+  "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+  "docker_version": "29.4.2",
+  "compose_version": "5.1.3",
+  "platform": "linux/amd64",
+  "host_system": "Linux",
+  "docker_operating_system": "Ubuntu 26.04.1 LTS",
+  "host_architecture": "x86_64",
+  "images": {
+    "vulnerable": "sha256:67dbf2f9acbbe8f90d2f81d2f2de85d659a9a945c1c3fe9baadb50073704d089",
+    "patched": "sha256:9a6ff0836b287a756987e95b6bcc6fd2c060222633f39cbe9399b1fe3f958593"
+  },
+  "finished_at": "2026-12-09T05:03:55.890714+00:00"
+}

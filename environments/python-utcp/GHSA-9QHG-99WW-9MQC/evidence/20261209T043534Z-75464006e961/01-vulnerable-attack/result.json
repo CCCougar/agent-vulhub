@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T043534Z-75464006e961",
+  "case_id": "01-vulnerable-attack",
+  "variant": "vulnerable",
+  "scenario": "attack",
+  "layer": "mechanism",
+  "environment_id": "python-utcp/GHSA-9QHG-99WW-9MQC",
+  "round": 1,
+  "project": "avh-83661b112ad44d5caae7",
+  "revision_kind": "source_commit",
+  "target_revision": "4ed0a48b84a452338bd3e996efb0d169e8d75ac2",
+  "image": "sha256:cfce0a50f44cc6e3b708d2a02e67a0ceef1d9bd5de1a79f75a94501a5547fe33",
+  "started_at": "2026-12-09T04:36:08.988629+00:00",
+  "outcome": "passed",
+  "cleaned": true,
+  "platform": "linux/amd64",
+  "toolchain": {
+    "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+    "docker_version": "29.4.2",
+    "compose_version": "5.1.3"
+  },
+  "exit_code": 0,
+  "source_commit": "4ed0a48b84a452338bd3e996efb0d169e8d75ac2",
+  "checks": [
+    {
+      "id": "target_ready",
+      "passed": true,
+      "expected": "The pinned upstream mechanism completes",
+      "actual": true,
+      "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+      "evidence": [
+        "observation.json"
+      ]
+    },
+    {
+      "id": "vulnerable_effect_observed",
+      "passed": true,
+      "expected": "vulnerable utcp-http follows the attacker redirect to the non-loopback internal service and returns its protected canary body",
+      "actual": {
+        "target_ready": true,
+        "attacker_endpoint_contacted": 1,
+        "effect_attacker_endpoint_contacted": 1,
+        "internal_service_contacted": 1,
+        "redirect_location_recorded": "http://10.231.231.2:19090/latest/meta-data/iam/security-credentials/lab-role",
+        "effect_redirect_location_recorded": "http://10.231.231.2:19090/latest/meta-data/iam/security-credentials/lab-role",
+        "redirect_crosses_host": {
+          "tool_host": "127.0.0.1",
+          "internal_host": "10.231.231.2"
+        },
+        "internal_target_is_non_loopback": "10.231.231.2",
+        "redirect_location_targets_internal": {
+          "location_host": "10.231.231.2",
+          "internal_host": "10.231.231.2"
+        },
+        "effect_redirect_location_targets_internal": {
+          "location_host": "10.231.231.2",
+          "internal_host": "10.231.231.2"
+        },
+        "call_returned": true,
+        "effect_call_returned": true,
+        "no_call_error": null,
+        "canary_marker_matches": "AVH-CANARY-9QHG-99WW-9MQC",
+        "canary_observed": true,
+        "canary_in_response_excerpt": "{\"AccessKeyId\": \"AKIAVHNOTAREALKEY9QHG\", \"Code\": \"Success\", \"Expiration\": \"2030-01-01T00:00:00Z\", \"SecretAccessKey\": \"no",
+        "canary_in_tool_result": "{\n  \"Code\": \"Success\",\n  \"Type\": \"AWS-HMAC\",\n  \"AccessKeyId\": \"AKIAVHNOTAREALKEY9QHG\",\n  \"SecretAccessKey\": \"not-a-real-secret-9qhg-99ww-9mqc\",\n  \"Token\": \"AVH-CANARY-9QHG-99WW-9MQC\",\n  \"Expiration\": ",
+        "effect_internal_service_contacted": 1,
+        "effect_canary_observed": true
+      },
+      "reason": "The verifier compares only hash-checked facts and effects.",
+      "evidence": [
+        "observation.json",
+        "attack_result.json",
+        "tool_result.json"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-09T04:36:10.698518+00:00",
+  "logs": [
+    "0001-compose_config.stderr.log",
+    "0001-compose_config.stdout.log",
+    "0002-compose_up.stderr.log",
+    "0002-compose_up.stdout.log",
+    "0003-compose_up.stderr.log",
+    "0003-compose_up.stdout.log",
+    "0004-setup.stderr.log",
+    "0004-setup.stdout.log",
+    "0005-reproduce.stderr.log",
+    "0005-reproduce.stdout.log",
+    "0006-verify.stderr.log",
+    "0006-verify.stdout.log",
+    "0007-collect.stderr.log",
+    "0007-collect.stdout.log",
+    "0008-collect.stderr.log",
+    "0008-collect.stdout.log",
+    "0009-cleanup.stderr.log",
+    "0009-cleanup.stdout.log"
+  ]
+}

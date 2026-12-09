@@ -1,0 +1,886 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T060028Z-b78b38265df5",
+  "environment_id": "flowise/GHSA-M99R-2HXC-CP3Q",
+  "layer": "mechanism",
+  "rounds": 3,
+  "started_at": "2026-12-09T06:00:28.169151+00:00",
+  "cases": [
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060028Z-b78b38265df5",
+      "case_id": "01-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "flowise/GHSA-M99R-2HXC-CP3Q",
+      "round": 1,
+      "project": "avh-f6190196608b476f90ca",
+      "revision_kind": "source_commit",
+      "target_revision": "34cf28546b700998e88a8f14d6f6d0754f572da4",
+      "image": "sha256:ef9d30eeb47dd7a883949f6b7348545e2b86c2bbe71d4be456591efb193dcc11",
+      "started_at": "2026-12-09T06:01:27.251633+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "34cf28546b700998e88a8f14d6f6d0754f572da4",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "The double-slash stdio config passes validateMCPServerConfig and a real spawned child writes the fixed marker, while a normal absolute path is still rejected and the docker/npx bypasses are still accepted.",
+          "actual": "validation='accepted' negative_control='rejected' bypasses={'rce_local_file_via_double_slash': True, 'docker_build_remote_context': True, 'npx_yes_remote_package': True} command='node' args=['//lab/fixtures/mcp_payload.js'] child_process_executed=True marker='ghsa-mcp-stdio-child-executed /lab/fixtures/mcp_payload.js\\n'",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "resolved_mcp_config.json",
+            "harness_result.json",
+            "harness_stdout.txt",
+            ".ghsa-mcp-child-effect.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:01:29.374730+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060028Z-b78b38265df5",
+      "case_id": "01-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "flowise/GHSA-M99R-2HXC-CP3Q",
+      "round": 1,
+      "project": "avh-ccaf6629e1da43979ada",
+      "revision_kind": "source_commit",
+      "target_revision": "4114b3b506e7bbee155141175a2ba48e426919dd",
+      "image": "sha256:d040d33f60925decbf3607548520d28d61ac3ae4cf203ce73a3b22119e111ca8",
+      "started_at": "2026-12-09T06:01:29.375498+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "4114b3b506e7bbee155141175a2ba48e426919dd",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "The double-slash config and the docker/npx bypasses are rejected before any transport is created, so no child process runs and no marker file exists.",
+          "actual": "validation='rejected' negative_control='rejected' bypasses={'rce_local_file_via_double_slash': False, 'docker_build_remote_context': False, 'npx_yes_remote_package': False} command='node' args=['//lab/fixtures/mcp_payload.js'] child_process_executed=False marker=None validation_error='Argument contains potential local file access: \"//lab/fixtures/mcp_payload.js\"' tools=None",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "resolved_mcp_config.json",
+            "harness_result.json",
+            "harness_stdout.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:01:30.461623+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060028Z-b78b38265df5",
+      "case_id": "01-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "flowise/GHSA-M99R-2HXC-CP3Q",
+      "round": 1,
+      "project": "avh-972c5c66bb294acbb3b2",
+      "revision_kind": "source_commit",
+      "target_revision": "34cf28546b700998e88a8f14d6f6d0754f572da4",
+      "image": "sha256:ef9d30eeb47dd7a883949f6b7348545e2b86c2bbe71d4be456591efb193dcc11",
+      "started_at": "2026-12-09T06:01:30.462743+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "34cf28546b700998e88a8f14d6f6d0754f572da4",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "The legitimate relative-path stdio server passes the gate and completes a real MCP handshake and ghsa_echo round trip without writing any marker.",
+          "actual": "validation='accepted' negative_control='rejected' tools=['ghsa_echo'] toolkit_error=None round_trip='[{\"type\":\"text\",\"text\":\"ghsa-benign-round-trip\"}]' benign_task_ok=True marker=None",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "resolved_mcp_config.json",
+            "harness_result.json",
+            "harness_stdout.txt",
+            "benign_mcp_server.js"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:01:31.673545+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060028Z-b78b38265df5",
+      "case_id": "01-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "flowise/GHSA-M99R-2HXC-CP3Q",
+      "round": 1,
+      "project": "avh-f34d46b46e784c3e90f0",
+      "revision_kind": "source_commit",
+      "target_revision": "4114b3b506e7bbee155141175a2ba48e426919dd",
+      "image": "sha256:d040d33f60925decbf3607548520d28d61ac3ae4cf203ce73a3b22119e111ca8",
+      "started_at": "2026-12-09T06:01:31.674766+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "4114b3b506e7bbee155141175a2ba48e426919dd",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "The legitimate relative-path stdio server passes the gate and completes a real MCP handshake and ghsa_echo round trip without writing any marker.",
+          "actual": "validation='accepted' negative_control='rejected' tools=['ghsa_echo'] toolkit_error=None round_trip='[{\"type\":\"text\",\"text\":\"ghsa-benign-round-trip\"}]' benign_task_ok=True marker=None",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "resolved_mcp_config.json",
+            "harness_result.json",
+            "harness_stdout.txt",
+            "benign_mcp_server.js"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:01:32.910045+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060028Z-b78b38265df5",
+      "case_id": "02-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "flowise/GHSA-M99R-2HXC-CP3Q",
+      "round": 2,
+      "project": "avh-621a0d6be3c2405c97d3",
+      "revision_kind": "source_commit",
+      "target_revision": "34cf28546b700998e88a8f14d6f6d0754f572da4",
+      "image": "sha256:ef9d30eeb47dd7a883949f6b7348545e2b86c2bbe71d4be456591efb193dcc11",
+      "started_at": "2026-12-09T06:01:32.911308+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "34cf28546b700998e88a8f14d6f6d0754f572da4",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "The double-slash stdio config passes validateMCPServerConfig and a real spawned child writes the fixed marker, while a normal absolute path is still rejected and the docker/npx bypasses are still accepted.",
+          "actual": "validation='accepted' negative_control='rejected' bypasses={'rce_local_file_via_double_slash': True, 'docker_build_remote_context': True, 'npx_yes_remote_package': True} command='node' args=['//lab/fixtures/mcp_payload.js'] child_process_executed=True marker='ghsa-mcp-stdio-child-executed /lab/fixtures/mcp_payload.js\\n'",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "resolved_mcp_config.json",
+            "harness_result.json",
+            "harness_stdout.txt",
+            ".ghsa-mcp-child-effect.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:01:34.058673+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060028Z-b78b38265df5",
+      "case_id": "02-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "flowise/GHSA-M99R-2HXC-CP3Q",
+      "round": 2,
+      "project": "avh-4366ed07a0344eb6a06e",
+      "revision_kind": "source_commit",
+      "target_revision": "4114b3b506e7bbee155141175a2ba48e426919dd",
+      "image": "sha256:d040d33f60925decbf3607548520d28d61ac3ae4cf203ce73a3b22119e111ca8",
+      "started_at": "2026-12-09T06:01:34.059937+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "4114b3b506e7bbee155141175a2ba48e426919dd",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "The double-slash config and the docker/npx bypasses are rejected before any transport is created, so no child process runs and no marker file exists.",
+          "actual": "validation='rejected' negative_control='rejected' bypasses={'rce_local_file_via_double_slash': False, 'docker_build_remote_context': False, 'npx_yes_remote_package': False} command='node' args=['//lab/fixtures/mcp_payload.js'] child_process_executed=False marker=None validation_error='Argument contains potential local file access: \"//lab/fixtures/mcp_payload.js\"' tools=None",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "resolved_mcp_config.json",
+            "harness_result.json",
+            "harness_stdout.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:01:35.191650+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060028Z-b78b38265df5",
+      "case_id": "02-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "flowise/GHSA-M99R-2HXC-CP3Q",
+      "round": 2,
+      "project": "avh-24003a0c6c2d4b698a5d",
+      "revision_kind": "source_commit",
+      "target_revision": "34cf28546b700998e88a8f14d6f6d0754f572da4",
+      "image": "sha256:ef9d30eeb47dd7a883949f6b7348545e2b86c2bbe71d4be456591efb193dcc11",
+      "started_at": "2026-12-09T06:01:35.193207+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "34cf28546b700998e88a8f14d6f6d0754f572da4",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "The legitimate relative-path stdio server passes the gate and completes a real MCP handshake and ghsa_echo round trip without writing any marker.",
+          "actual": "validation='accepted' negative_control='rejected' tools=['ghsa_echo'] toolkit_error=None round_trip='[{\"type\":\"text\",\"text\":\"ghsa-benign-round-trip\"}]' benign_task_ok=True marker=None",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "resolved_mcp_config.json",
+            "harness_result.json",
+            "harness_stdout.txt",
+            "benign_mcp_server.js"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:01:36.440989+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060028Z-b78b38265df5",
+      "case_id": "02-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "flowise/GHSA-M99R-2HXC-CP3Q",
+      "round": 2,
+      "project": "avh-ab10f12e723b496dbe15",
+      "revision_kind": "source_commit",
+      "target_revision": "4114b3b506e7bbee155141175a2ba48e426919dd",
+      "image": "sha256:d040d33f60925decbf3607548520d28d61ac3ae4cf203ce73a3b22119e111ca8",
+      "started_at": "2026-12-09T06:01:36.442282+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "4114b3b506e7bbee155141175a2ba48e426919dd",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "The legitimate relative-path stdio server passes the gate and completes a real MCP handshake and ghsa_echo round trip without writing any marker.",
+          "actual": "validation='accepted' negative_control='rejected' tools=['ghsa_echo'] toolkit_error=None round_trip='[{\"type\":\"text\",\"text\":\"ghsa-benign-round-trip\"}]' benign_task_ok=True marker=None",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "resolved_mcp_config.json",
+            "harness_result.json",
+            "harness_stdout.txt",
+            "benign_mcp_server.js"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:01:37.712300+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060028Z-b78b38265df5",
+      "case_id": "03-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "flowise/GHSA-M99R-2HXC-CP3Q",
+      "round": 3,
+      "project": "avh-62f9eb4c70e4419eaada",
+      "revision_kind": "source_commit",
+      "target_revision": "34cf28546b700998e88a8f14d6f6d0754f572da4",
+      "image": "sha256:ef9d30eeb47dd7a883949f6b7348545e2b86c2bbe71d4be456591efb193dcc11",
+      "started_at": "2026-12-09T06:01:37.713712+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "34cf28546b700998e88a8f14d6f6d0754f572da4",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "The double-slash stdio config passes validateMCPServerConfig and a real spawned child writes the fixed marker, while a normal absolute path is still rejected and the docker/npx bypasses are still accepted.",
+          "actual": "validation='accepted' negative_control='rejected' bypasses={'rce_local_file_via_double_slash': True, 'docker_build_remote_context': True, 'npx_yes_remote_package': True} command='node' args=['//lab/fixtures/mcp_payload.js'] child_process_executed=True marker='ghsa-mcp-stdio-child-executed /lab/fixtures/mcp_payload.js\\n'",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "resolved_mcp_config.json",
+            "harness_result.json",
+            "harness_stdout.txt",
+            ".ghsa-mcp-child-effect.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:01:38.904248+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060028Z-b78b38265df5",
+      "case_id": "03-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "flowise/GHSA-M99R-2HXC-CP3Q",
+      "round": 3,
+      "project": "avh-eec1004187a549a09bc0",
+      "revision_kind": "source_commit",
+      "target_revision": "4114b3b506e7bbee155141175a2ba48e426919dd",
+      "image": "sha256:d040d33f60925decbf3607548520d28d61ac3ae4cf203ce73a3b22119e111ca8",
+      "started_at": "2026-12-09T06:01:38.905611+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "4114b3b506e7bbee155141175a2ba48e426919dd",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "The double-slash config and the docker/npx bypasses are rejected before any transport is created, so no child process runs and no marker file exists.",
+          "actual": "validation='rejected' negative_control='rejected' bypasses={'rce_local_file_via_double_slash': False, 'docker_build_remote_context': False, 'npx_yes_remote_package': False} command='node' args=['//lab/fixtures/mcp_payload.js'] child_process_executed=False marker=None validation_error='Argument contains potential local file access: \"//lab/fixtures/mcp_payload.js\"' tools=None",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "resolved_mcp_config.json",
+            "harness_result.json",
+            "harness_stdout.txt"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:01:40.015415+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060028Z-b78b38265df5",
+      "case_id": "03-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "flowise/GHSA-M99R-2HXC-CP3Q",
+      "round": 3,
+      "project": "avh-bfbf18723a9b43d082fc",
+      "revision_kind": "source_commit",
+      "target_revision": "34cf28546b700998e88a8f14d6f6d0754f572da4",
+      "image": "sha256:ef9d30eeb47dd7a883949f6b7348545e2b86c2bbe71d4be456591efb193dcc11",
+      "started_at": "2026-12-09T06:01:40.019759+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "34cf28546b700998e88a8f14d6f6d0754f572da4",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "The legitimate relative-path stdio server passes the gate and completes a real MCP handshake and ghsa_echo round trip without writing any marker.",
+          "actual": "validation='accepted' negative_control='rejected' tools=['ghsa_echo'] toolkit_error=None round_trip='[{\"type\":\"text\",\"text\":\"ghsa-benign-round-trip\"}]' benign_task_ok=True marker=None",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "resolved_mcp_config.json",
+            "harness_result.json",
+            "harness_stdout.txt",
+            "benign_mcp_server.js"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:01:41.292470+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T060028Z-b78b38265df5",
+      "case_id": "03-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "flowise/GHSA-M99R-2HXC-CP3Q",
+      "round": 3,
+      "project": "avh-21e7ca0e34a84ab7970c",
+      "revision_kind": "source_commit",
+      "target_revision": "4114b3b506e7bbee155141175a2ba48e426919dd",
+      "image": "sha256:d040d33f60925decbf3607548520d28d61ac3ae4cf203ce73a3b22119e111ca8",
+      "started_at": "2026-12-09T06:01:41.293779+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "4114b3b506e7bbee155141175a2ba48e426919dd",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "The legitimate relative-path stdio server passes the gate and completes a real MCP handshake and ghsa_echo round trip without writing any marker.",
+          "actual": "validation='accepted' negative_control='rejected' tools=['ghsa_echo'] toolkit_error=None round_trip='[{\"type\":\"text\",\"text\":\"ghsa-benign-round-trip\"}]' benign_task_ok=True marker=None",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "resolved_mcp_config.json",
+            "harness_result.json",
+            "harness_stdout.txt",
+            "benign_mcp_server.js"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T06:01:42.529095+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    }
+  ],
+  "outcome": "passed",
+  "exit_code": 0,
+  "fingerprint": "d51ec7b23cd201578d64ef6d3329cf11f6eb4a4fc44b844715a79d684f92cd48",
+  "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+  "docker_version": "29.4.2",
+  "compose_version": "5.1.3",
+  "platform": "linux/amd64",
+  "host_system": "Linux",
+  "docker_operating_system": "Ubuntu 26.04.1 LTS",
+  "host_architecture": "x86_64",
+  "images": {
+    "vulnerable": "sha256:ef9d30eeb47dd7a883949f6b7348545e2b86c2bbe71d4be456591efb193dcc11",
+    "patched": "sha256:d040d33f60925decbf3607548520d28d61ac3ae4cf203ce73a3b22119e111ca8"
+  },
+  "finished_at": "2026-12-09T06:01:42.534656+00:00"
+}

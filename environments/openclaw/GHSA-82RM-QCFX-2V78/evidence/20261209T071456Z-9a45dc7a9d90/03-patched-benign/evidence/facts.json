@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T071456Z-9a45dc7a9d90",
+  "case_id": "03-patched-benign",
+  "variant": "patched",
+  "scenario": "benign",
+  "execution_status": "completed",
+  "evidence": [
+    {
+      "path": "observation.json",
+      "sha256": "30b1d623802390988ada6805052be51fe5b588cf00b2ce3d8aad8be852a0ec9e"
+    },
+    {
+      "path": "driver-report.json",
+      "sha256": "fb85074b9ca8376570db96f6402d06ba51ab17a416cdd68819ac6ac5f7fea337"
+    },
+    {
+      "path": "queued-entry.json",
+      "sha256": "297301ac695be7a34b87b1beb81ea85bfd993193d0e4ec71d465e21cbf1d8a64"
+    },
+    {
+      "path": "media-read.bin",
+      "sha256": "00fa0b5b903e14c90a028854e062f4b9ce151d378fb557536dcfcba8269dba43"
+    }
+  ]
+}

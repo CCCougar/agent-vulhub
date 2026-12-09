@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T071456Z-9a45dc7a9d90",
+  "case_id": "03-vulnerable-benign",
+  "variant": "vulnerable",
+  "scenario": "benign",
+  "layer": "mechanism"
+}

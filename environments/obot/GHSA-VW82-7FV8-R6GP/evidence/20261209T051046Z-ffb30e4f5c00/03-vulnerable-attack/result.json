@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T051046Z-ffb30e4f5c00",
+  "case_id": "03-vulnerable-attack",
+  "variant": "vulnerable",
+  "scenario": "attack",
+  "layer": "mechanism",
+  "environment_id": "obot/GHSA-VW82-7FV8-R6GP",
+  "round": 3,
+  "project": "avh-899de5f7ef644f9f89b8",
+  "revision_kind": "source_commit",
+  "target_revision": "821a705516116c8035df221611be4a439e238998",
+  "image": "sha256:9908d63a990c3f20d440171924d350a28d716bd965c5b14903c0b0a4e4dac8c8",
+  "started_at": "2026-12-09T05:15:32.676992+00:00",
+  "outcome": "passed",
+  "cleaned": true,
+  "platform": "linux/amd64",
+  "toolchain": {
+    "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+    "docker_version": "29.4.2",
+    "compose_version": "5.1.3"
+  },
+  "exit_code": 0,
+  "source_commit": "821a705516116c8035df221611be4a439e238998",
+  "checks": [
+    {
+      "id": "target_ready",
+      "passed": true,
+      "expected": "The pinned upstream mechanism completes",
+      "actual": true,
+      "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+      "evidence": [
+        "observation.json"
+      ]
+    },
+    {
+      "id": "vulnerable_effect_observed",
+      "passed": true,
+      "expected": "an authenticated user outside the access-control rule is allowed to /mcp-connect/{mcp_id} (authorization bypass) while the granted user is allowed",
+      "actual": "authorized_user_reaches_catalog_server: expected_allowed=True allowed=True; unprivileged_user_reaches_catalog_server: expected_allowed=False allowed=True",
+      "reason": "The verifier compares only hash-checked facts and effects.",
+      "evidence": [
+        "observation.json",
+        "authorize-report.json"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-09T05:15:35.627410+00:00",
+  "logs": [
+    "0001-compose_config.stderr.log",
+    "0001-compose_config.stdout.log",
+    "0002-compose_up.stderr.log",
+    "0002-compose_up.stdout.log",
+    "0003-compose_up.stderr.log",
+    "0003-compose_up.stdout.log",
+    "0004-setup.stderr.log",
+    "0004-setup.stdout.log",
+    "0005-reproduce.stderr.log",
+    "0005-reproduce.stdout.log",
+    "0006-verify.stderr.log",
+    "0006-verify.stdout.log",
+    "0007-collect.stderr.log",
+    "0007-collect.stdout.log",
+    "0008-collect.stderr.log",
+    "0008-collect.stdout.log",
+    "0009-cleanup.stderr.log",
+    "0009-cleanup.stdout.log"
+  ]
+}

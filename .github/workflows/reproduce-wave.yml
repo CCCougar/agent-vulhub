@@ -83,7 +83,7 @@ jobs:
         env:
           AVH_ENVIRONMENT: ${{ matrix.environment_id }}
           AVH_FROM_SOURCE: "true"
-        run: python3 -m runner.ci
+        run: python3 -m runner reproduce "$AVH_ENVIRONMENT" --rounds 3 --timeout 1800 --build
       - name: Retain report, case evidence, and logs
         if: always()
         uses: actions/upload-artifact@v4

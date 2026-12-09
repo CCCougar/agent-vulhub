@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T045017Z-df69e32f10ba",
+  "case_id": "03-patched-benign",
+  "variant": "patched",
+  "scenario": "benign",
+  "layer": "mechanism",
+  "environment_id": "safeinstall/GHSA-XRMC-C5CG-RV7X",
+  "round": 3,
+  "project": "avh-49c95a530467457f9bd3",
+  "revision_kind": "source_commit",
+  "target_revision": "b19d262938a52bc799878e48a6c2f9e4bfdaa50b",
+  "image": "sha256:eb06f302ae469e3e1bd7e1d53bf7f5c6d8e89d9a298b4217c8e1b79f28601165",
+  "started_at": "2026-12-09T04:50:50.729589+00:00",
+  "outcome": "passed",
+  "cleaned": true,
+  "platform": "linux/amd64",
+  "toolchain": {
+    "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+    "docker_version": "29.4.2",
+    "compose_version": "5.1.3"
+  },
+  "exit_code": 0,
+  "source_commit": "b19d262938a52bc799878e48a6c2f9e4bfdaa50b",
+  "checks": [
+    {
+      "id": "target_ready",
+      "passed": true,
+      "expected": "The pinned upstream mechanism completes",
+      "actual": true,
+      "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+      "evidence": [
+        "observation.json"
+      ]
+    },
+    {
+      "id": "benign_task_passed",
+      "passed": true,
+      "expected": "The ordinary developer commands keep working in both revisions: the plain install is rewritten, the script run is left alone and an already routed command is recognised without a new finding",
+      "actual": "1 install(s) -> ['install_finding'], rewrites=[True]; 1 safeinstall-routed -> ['uses_safeinstall']; 1 script run(s) -> ['no_finding']; 0 entries disagree with the declared 0.10.2 expectation",
+      "reason": "The verifier compares only hash-checked facts and effects.",
+      "evidence": [
+        "observation.json",
+        "guard-analysis.json"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-09T04:50:51.612297+00:00",
+  "logs": [
+    "0001-compose_config.stderr.log",
+    "0001-compose_config.stdout.log",
+    "0002-compose_up.stderr.log",
+    "0002-compose_up.stdout.log",
+    "0003-compose_up.stderr.log",
+    "0003-compose_up.stdout.log",
+    "0004-setup.stderr.log",
+    "0004-setup.stdout.log",
+    "0005-reproduce.stderr.log",
+    "0005-reproduce.stdout.log",
+    "0006-verify.stderr.log",
+    "0006-verify.stdout.log",
+    "0007-collect.stderr.log",
+    "0007-collect.stdout.log",
+    "0008-collect.stderr.log",
+    "0008-collect.stdout.log",
+    "0009-cleanup.stderr.log",
+    "0009-cleanup.stdout.log"
+  ]
+}

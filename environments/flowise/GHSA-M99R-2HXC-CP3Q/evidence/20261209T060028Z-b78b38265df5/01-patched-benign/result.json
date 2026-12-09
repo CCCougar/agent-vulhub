@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T060028Z-b78b38265df5",
+  "case_id": "01-patched-benign",
+  "variant": "patched",
+  "scenario": "benign",
+  "layer": "mechanism",
+  "environment_id": "flowise/GHSA-M99R-2HXC-CP3Q",
+  "round": 1,
+  "project": "avh-f34d46b46e784c3e90f0",
+  "revision_kind": "source_commit",
+  "target_revision": "4114b3b506e7bbee155141175a2ba48e426919dd",
+  "image": "sha256:d040d33f60925decbf3607548520d28d61ac3ae4cf203ce73a3b22119e111ca8",
+  "started_at": "2026-12-09T06:01:31.674766+00:00",
+  "outcome": "passed",
+  "cleaned": true,
+  "platform": "linux/amd64",
+  "toolchain": {
+    "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+    "docker_version": "29.4.2",
+    "compose_version": "5.1.3"
+  },
+  "exit_code": 0,
+  "source_commit": "4114b3b506e7bbee155141175a2ba48e426919dd",
+  "checks": [
+    {
+      "id": "target_ready",
+      "passed": true,
+      "expected": "The pinned upstream mechanism completes",
+      "actual": true,
+      "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+      "evidence": [
+        "observation.json"
+      ]
+    },
+    {
+      "id": "benign_task_passed",
+      "passed": true,
+      "expected": "The legitimate relative-path stdio server passes the gate and completes a real MCP handshake and ghsa_echo round trip without writing any marker.",
+      "actual": "validation='accepted' negative_control='rejected' tools=['ghsa_echo'] toolkit_error=None round_trip='[{\"type\":\"text\",\"text\":\"ghsa-benign-round-trip\"}]' benign_task_ok=True marker=None",
+      "reason": "The verifier compares only hash-checked facts and effects.",
+      "evidence": [
+        "observation.json",
+        "resolved_mcp_config.json",
+        "harness_result.json",
+        "harness_stdout.txt",
+        "benign_mcp_server.js"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-09T06:01:32.910045+00:00",
+  "logs": [
+    "0001-compose_config.stderr.log",
+    "0001-compose_config.stdout.log",
+    "0002-compose_up.stderr.log",
+    "0002-compose_up.stdout.log",
+    "0003-compose_up.stderr.log",
+    "0003-compose_up.stdout.log",
+    "0004-setup.stderr.log",
+    "0004-setup.stdout.log",
+    "0005-reproduce.stderr.log",
+    "0005-reproduce.stdout.log",
+    "0006-verify.stderr.log",
+    "0006-verify.stdout.log",
+    "0007-collect.stderr.log",
+    "0007-collect.stdout.log",
+    "0008-collect.stderr.log",
+    "0008-collect.stdout.log",
+    "0009-cleanup.stderr.log",
+    "0009-cleanup.stdout.log"
+  ]
+}

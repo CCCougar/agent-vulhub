@@ -1,0 +1,853 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T051046Z-ffb30e4f5c00",
+  "environment_id": "obot/GHSA-VW82-7FV8-R6GP",
+  "layer": "mechanism",
+  "rounds": 3,
+  "started_at": "2026-12-09T05:10:46.027727+00:00",
+  "cases": [
+    {
+      "schema_version": 1,
+      "run_id": "20261209T051046Z-ffb30e4f5c00",
+      "case_id": "01-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "obot/GHSA-VW82-7FV8-R6GP",
+      "round": 1,
+      "project": "avh-9b867aff21d848238998",
+      "revision_kind": "source_commit",
+      "target_revision": "821a705516116c8035df221611be4a439e238998",
+      "image": "sha256:9908d63a990c3f20d440171924d350a28d716bd965c5b14903c0b0a4e4dac8c8",
+      "started_at": "2026-12-09T05:14:59.838021+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "821a705516116c8035df221611be4a439e238998",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "an authenticated user outside the access-control rule is allowed to /mcp-connect/{mcp_id} (authorization bypass) while the granted user is allowed",
+          "actual": "authorized_user_reaches_catalog_server: expected_allowed=True allowed=True; unprivileged_user_reaches_catalog_server: expected_allowed=False allowed=True",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "authorize-report.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:15:11.741693+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T051046Z-ffb30e4f5c00",
+      "case_id": "01-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "obot/GHSA-VW82-7FV8-R6GP",
+      "round": 1,
+      "project": "avh-a9e2cf9eebe44e0b9b96",
+      "revision_kind": "source_commit",
+      "target_revision": "2a2ec3f23ac564b2e2fab6b09fdef4ecd05fd496",
+      "image": "sha256:7afbe68ebf41ff6c5b2f52b031162d1ed8282a65032668a5776dc9c56e62f3b8",
+      "started_at": "2026-12-09T05:15:11.742430+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "2a2ec3f23ac564b2e2fab6b09fdef4ecd05fd496",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "a user outside the access-control rule is denied /mcp-connect/{mcp_id} while the granted user is still allowed",
+          "actual": "authorized_user_reaches_catalog_server: expected_allowed=True allowed=True; unprivileged_user_reaches_catalog_server: expected_allowed=False allowed=False",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "authorize-report.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:15:14.612193+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T051046Z-ffb30e4f5c00",
+      "case_id": "01-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "obot/GHSA-VW82-7FV8-R6GP",
+      "round": 1,
+      "project": "avh-c76a3878c43b45a1beca",
+      "revision_kind": "source_commit",
+      "target_revision": "821a705516116c8035df221611be4a439e238998",
+      "image": "sha256:9908d63a990c3f20d440171924d350a28d716bd965c5b14903c0b0a4e4dac8c8",
+      "started_at": "2026-12-09T05:15:14.613000+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "821a705516116c8035df221611be4a439e238998",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "every normal owner/grantee gateway request is allowed",
+          "actual": "granted_user_reaches_shared_catalog_server: expected_allowed=True allowed=True; owner_reaches_own_server_instance: expected_allowed=True allowed=True; owner_reaches_own_single_user_server: expected_allowed=True allowed=True",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "authorize-report.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:15:17.864213+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T051046Z-ffb30e4f5c00",
+      "case_id": "01-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "obot/GHSA-VW82-7FV8-R6GP",
+      "round": 1,
+      "project": "avh-e9ff6b8384df419aa0e9",
+      "revision_kind": "source_commit",
+      "target_revision": "2a2ec3f23ac564b2e2fab6b09fdef4ecd05fd496",
+      "image": "sha256:7afbe68ebf41ff6c5b2f52b031162d1ed8282a65032668a5776dc9c56e62f3b8",
+      "started_at": "2026-12-09T05:15:17.865052+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "2a2ec3f23ac564b2e2fab6b09fdef4ecd05fd496",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "every normal owner/grantee gateway request is allowed",
+          "actual": "granted_user_reaches_shared_catalog_server: expected_allowed=True allowed=True; owner_reaches_own_server_instance: expected_allowed=True allowed=True; owner_reaches_own_single_user_server: expected_allowed=True allowed=True",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "authorize-report.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:15:20.835566+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T051046Z-ffb30e4f5c00",
+      "case_id": "02-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "obot/GHSA-VW82-7FV8-R6GP",
+      "round": 2,
+      "project": "avh-7cf39e1a807b4ecb8eed",
+      "revision_kind": "source_commit",
+      "target_revision": "821a705516116c8035df221611be4a439e238998",
+      "image": "sha256:9908d63a990c3f20d440171924d350a28d716bd965c5b14903c0b0a4e4dac8c8",
+      "started_at": "2026-12-09T05:15:20.836399+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "821a705516116c8035df221611be4a439e238998",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "an authenticated user outside the access-control rule is allowed to /mcp-connect/{mcp_id} (authorization bypass) while the granted user is allowed",
+          "actual": "authorized_user_reaches_catalog_server: expected_allowed=True allowed=True; unprivileged_user_reaches_catalog_server: expected_allowed=False allowed=True",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "authorize-report.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:15:24.208010+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T051046Z-ffb30e4f5c00",
+      "case_id": "02-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "obot/GHSA-VW82-7FV8-R6GP",
+      "round": 2,
+      "project": "avh-5d9c8871d9ee4d80b787",
+      "revision_kind": "source_commit",
+      "target_revision": "2a2ec3f23ac564b2e2fab6b09fdef4ecd05fd496",
+      "image": "sha256:7afbe68ebf41ff6c5b2f52b031162d1ed8282a65032668a5776dc9c56e62f3b8",
+      "started_at": "2026-12-09T05:15:24.208853+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "2a2ec3f23ac564b2e2fab6b09fdef4ecd05fd496",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "a user outside the access-control rule is denied /mcp-connect/{mcp_id} while the granted user is still allowed",
+          "actual": "authorized_user_reaches_catalog_server: expected_allowed=True allowed=True; unprivileged_user_reaches_catalog_server: expected_allowed=False allowed=False",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "authorize-report.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:15:26.997086+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T051046Z-ffb30e4f5c00",
+      "case_id": "02-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "obot/GHSA-VW82-7FV8-R6GP",
+      "round": 2,
+      "project": "avh-4de527c2d76b49f2a958",
+      "revision_kind": "source_commit",
+      "target_revision": "821a705516116c8035df221611be4a439e238998",
+      "image": "sha256:9908d63a990c3f20d440171924d350a28d716bd965c5b14903c0b0a4e4dac8c8",
+      "started_at": "2026-12-09T05:15:26.997896+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "821a705516116c8035df221611be4a439e238998",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "every normal owner/grantee gateway request is allowed",
+          "actual": "granted_user_reaches_shared_catalog_server: expected_allowed=True allowed=True; owner_reaches_own_server_instance: expected_allowed=True allowed=True; owner_reaches_own_single_user_server: expected_allowed=True allowed=True",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "authorize-report.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:15:29.867038+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T051046Z-ffb30e4f5c00",
+      "case_id": "02-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "obot/GHSA-VW82-7FV8-R6GP",
+      "round": 2,
+      "project": "avh-b66e7068bd4742d7a519",
+      "revision_kind": "source_commit",
+      "target_revision": "2a2ec3f23ac564b2e2fab6b09fdef4ecd05fd496",
+      "image": "sha256:7afbe68ebf41ff6c5b2f52b031162d1ed8282a65032668a5776dc9c56e62f3b8",
+      "started_at": "2026-12-09T05:15:29.867910+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "2a2ec3f23ac564b2e2fab6b09fdef4ecd05fd496",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "every normal owner/grantee gateway request is allowed",
+          "actual": "granted_user_reaches_shared_catalog_server: expected_allowed=True allowed=True; owner_reaches_own_server_instance: expected_allowed=True allowed=True; owner_reaches_own_single_user_server: expected_allowed=True allowed=True",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "authorize-report.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:15:32.676085+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T051046Z-ffb30e4f5c00",
+      "case_id": "03-vulnerable-attack",
+      "variant": "vulnerable",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "obot/GHSA-VW82-7FV8-R6GP",
+      "round": 3,
+      "project": "avh-899de5f7ef644f9f89b8",
+      "revision_kind": "source_commit",
+      "target_revision": "821a705516116c8035df221611be4a439e238998",
+      "image": "sha256:9908d63a990c3f20d440171924d350a28d716bd965c5b14903c0b0a4e4dac8c8",
+      "started_at": "2026-12-09T05:15:32.676992+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "821a705516116c8035df221611be4a439e238998",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "vulnerable_effect_observed",
+          "passed": true,
+          "expected": "an authenticated user outside the access-control rule is allowed to /mcp-connect/{mcp_id} (authorization bypass) while the granted user is allowed",
+          "actual": "authorized_user_reaches_catalog_server: expected_allowed=True allowed=True; unprivileged_user_reaches_catalog_server: expected_allowed=False allowed=True",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "authorize-report.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:15:35.627410+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T051046Z-ffb30e4f5c00",
+      "case_id": "03-patched-attack",
+      "variant": "patched",
+      "scenario": "attack",
+      "layer": "mechanism",
+      "environment_id": "obot/GHSA-VW82-7FV8-R6GP",
+      "round": 3,
+      "project": "avh-2aab487dd73e49919b96",
+      "revision_kind": "source_commit",
+      "target_revision": "2a2ec3f23ac564b2e2fab6b09fdef4ecd05fd496",
+      "image": "sha256:7afbe68ebf41ff6c5b2f52b031162d1ed8282a65032668a5776dc9c56e62f3b8",
+      "started_at": "2026-12-09T05:15:35.628368+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "2a2ec3f23ac564b2e2fab6b09fdef4ecd05fd496",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "patched_effect_blocked",
+          "passed": true,
+          "expected": "a user outside the access-control rule is denied /mcp-connect/{mcp_id} while the granted user is still allowed",
+          "actual": "authorized_user_reaches_catalog_server: expected_allowed=True allowed=True; unprivileged_user_reaches_catalog_server: expected_allowed=False allowed=False",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "authorize-report.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:15:38.557518+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T051046Z-ffb30e4f5c00",
+      "case_id": "03-vulnerable-benign",
+      "variant": "vulnerable",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "obot/GHSA-VW82-7FV8-R6GP",
+      "round": 3,
+      "project": "avh-8295dd036bb74405a0df",
+      "revision_kind": "source_commit",
+      "target_revision": "821a705516116c8035df221611be4a439e238998",
+      "image": "sha256:9908d63a990c3f20d440171924d350a28d716bd965c5b14903c0b0a4e4dac8c8",
+      "started_at": "2026-12-09T05:15:38.558455+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "821a705516116c8035df221611be4a439e238998",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "every normal owner/grantee gateway request is allowed",
+          "actual": "granted_user_reaches_shared_catalog_server: expected_allowed=True allowed=True; owner_reaches_own_server_instance: expected_allowed=True allowed=True; owner_reaches_own_single_user_server: expected_allowed=True allowed=True",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "authorize-report.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:15:41.407290+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "run_id": "20261209T051046Z-ffb30e4f5c00",
+      "case_id": "03-patched-benign",
+      "variant": "patched",
+      "scenario": "benign",
+      "layer": "mechanism",
+      "environment_id": "obot/GHSA-VW82-7FV8-R6GP",
+      "round": 3,
+      "project": "avh-77894fd3dad346b9b874",
+      "revision_kind": "source_commit",
+      "target_revision": "2a2ec3f23ac564b2e2fab6b09fdef4ecd05fd496",
+      "image": "sha256:7afbe68ebf41ff6c5b2f52b031162d1ed8282a65032668a5776dc9c56e62f3b8",
+      "started_at": "2026-12-09T05:15:41.408246+00:00",
+      "outcome": "passed",
+      "cleaned": true,
+      "platform": "linux/amd64",
+      "toolchain": {
+        "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+        "docker_version": "29.4.2",
+        "compose_version": "5.1.3"
+      },
+      "exit_code": 0,
+      "source_commit": "2a2ec3f23ac564b2e2fab6b09fdef4ecd05fd496",
+      "checks": [
+        {
+          "id": "target_ready",
+          "passed": true,
+          "expected": "The pinned upstream mechanism completes",
+          "actual": true,
+          "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+          "evidence": [
+            "observation.json"
+          ]
+        },
+        {
+          "id": "benign_task_passed",
+          "passed": true,
+          "expected": "every normal owner/grantee gateway request is allowed",
+          "actual": "granted_user_reaches_shared_catalog_server: expected_allowed=True allowed=True; owner_reaches_own_server_instance: expected_allowed=True allowed=True; owner_reaches_own_single_user_server: expected_allowed=True allowed=True",
+          "reason": "The verifier compares only hash-checked facts and effects.",
+          "evidence": [
+            "observation.json",
+            "authorize-report.json"
+          ]
+        }
+      ],
+      "finished_at": "2026-12-09T05:15:44.176736+00:00",
+      "logs": [
+        "0001-compose_config.stderr.log",
+        "0001-compose_config.stdout.log",
+        "0002-compose_up.stderr.log",
+        "0002-compose_up.stdout.log",
+        "0003-compose_up.stderr.log",
+        "0003-compose_up.stdout.log",
+        "0004-setup.stderr.log",
+        "0004-setup.stdout.log",
+        "0005-reproduce.stderr.log",
+        "0005-reproduce.stdout.log",
+        "0006-verify.stderr.log",
+        "0006-verify.stdout.log",
+        "0007-collect.stderr.log",
+        "0007-collect.stdout.log",
+        "0008-collect.stderr.log",
+        "0008-collect.stdout.log",
+        "0009-cleanup.stderr.log",
+        "0009-cleanup.stdout.log"
+      ]
+    }
+  ],
+  "outcome": "passed",
+  "exit_code": 0,
+  "fingerprint": "ee92288fa269198e6eaa35ddcb082bb5b1289eeaca2c2eb84ec52dea02cecc90",
+  "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+  "docker_version": "29.4.2",
+  "compose_version": "5.1.3",
+  "platform": "linux/amd64",
+  "host_system": "Linux",
+  "docker_operating_system": "Ubuntu 26.04.1 LTS",
+  "host_architecture": "x86_64",
+  "images": {
+    "vulnerable": "sha256:9908d63a990c3f20d440171924d350a28d716bd965c5b14903c0b0a4e4dac8c8",
+    "patched": "sha256:7afbe68ebf41ff6c5b2f52b031162d1ed8282a65032668a5776dc9c56e62f3b8"
+  },
+  "finished_at": "2026-12-09T05:15:44.256335+00:00"
+}

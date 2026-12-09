@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T061738Z-f65540d8c13e",
+  "case_id": "01-vulnerable-benign",
+  "variant": "vulnerable",
+  "scenario": "benign",
+  "layer": "mechanism",
+  "environment_id": "gitlab-mcp/GHSA-5648-RGJ9-V224",
+  "round": 1,
+  "project": "avh-b50f66a7d66f4781b17a",
+  "revision_kind": "source_commit",
+  "target_revision": "139a479147a52f65d47e8fee142214c4d5392468",
+  "image": "sha256:738f77326593202056aa87c6e167a840b32c03c3884c3520019954d60ffda761",
+  "started_at": "2026-12-09T06:18:04.182885+00:00",
+  "outcome": "passed",
+  "cleaned": true,
+  "platform": "linux/amd64",
+  "toolchain": {
+    "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+    "docker_version": "29.4.2",
+    "compose_version": "5.1.3"
+  },
+  "exit_code": 0,
+  "source_commit": "139a479147a52f65d47e8fee142214c4d5392468",
+  "checks": [
+    {
+      "id": "target_ready",
+      "passed": true,
+      "expected": "The pinned upstream mechanism completes",
+      "actual": true,
+      "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+      "evidence": [
+        "observation.json"
+      ]
+    },
+    {
+      "id": "benign_task_passed",
+      "passed": true,
+      "expected": "every benign read-only document is classified as read-only (False) by the variant-pinned module and the pinned execute_graphql structure matches the revision",
+      "actual": "{\"benign_queries\": {\"read_alias_mutation_word\": false, \"read_current_user\": false, \"read_project_metadata\": false, \"read_subscription_field_name\": false}, \"complete\": true, \"execute_graphql_branch_sha256\": \"f7f1ba951ae5e1bbd83fc3a802c02aee791fe8914dfdf9edbc82b99073963959\", \"expected_execute_graphql_branch_sha256\": \"f7f1ba951ae5e1bbd83fc3a802c02aee791fe8914dfdf9edbc82b99073963959\", \"expected_module_sha256\": \"0ee49475446ca2eb4add393eca0014ad04e526281bd3d3171c538f04729e47e7\", \"expected_scope_guard_definition_sha256\": \"0a70ef44c63f73cd705d8a9124b6c34ee15fe6b625ddf8ce395bef93529ba9f8\", \"module_sha256\": \"0ee49475446ca2eb4add393eca0014ad04e526281bd3d3171c538f04729e47e7\", \"observation_module_sha256\": \"0ee49475446ca2eb4add393eca0014ad04e526281bd3d3171c538f04729e47e7\", \"pin_matches\": true, \"scope_guard_definition_sha256\": \"0a70ef44c63f73cd705d8a9124b6c34ee15fe6b625ddf8ce395bef93529ba9f8\", \"variant\": \"vulnerable\"}",
+      "reason": "The verifier compares only hash-checked facts and effects.",
+      "evidence": [
+        "observation.json",
+        "driver-results.json",
+        "driver-stdout.txt",
+        "driver-stderr.txt"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-09T06:18:05.065007+00:00",
+  "logs": [
+    "0001-compose_config.stderr.log",
+    "0001-compose_config.stdout.log",
+    "0002-compose_up.stderr.log",
+    "0002-compose_up.stdout.log",
+    "0003-compose_up.stderr.log",
+    "0003-compose_up.stdout.log",
+    "0004-setup.stderr.log",
+    "0004-setup.stdout.log",
+    "0005-reproduce.stderr.log",
+    "0005-reproduce.stdout.log",
+    "0006-verify.stderr.log",
+    "0006-verify.stdout.log",
+    "0007-collect.stderr.log",
+    "0007-collect.stdout.log",
+    "0008-collect.stderr.log",
+    "0008-collect.stdout.log",
+    "0009-cleanup.stderr.log",
+    "0009-cleanup.stdout.log"
+  ]
+}

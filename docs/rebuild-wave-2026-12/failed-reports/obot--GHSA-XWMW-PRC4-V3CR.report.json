@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T051055Z-3978d92090f3",
+  "environment_id": "obot/GHSA-XWMW-PRC4-V3CR",
+  "layer": "mechanism",
+  "rounds": 3,
+  "started_at": "2026-12-09T05:10:55.641577+00:00",
+  "cases": [],
+  "outcome": "infrastructure_error",
+  "exit_code": 3,
+  "fingerprint": "e8c55b85e5a808f6f08246283d0a077e92d96d7f85625d90268c5cfe5c7d1028",
+  "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+  "docker_version": "29.4.2",
+  "compose_version": "5.1.3",
+  "platform": "linux/amd64",
+  "host_system": "Linux",
+  "docker_operating_system": "Ubuntu 26.04.1 LTS",
+  "host_architecture": "x86_64",
+  "failure": {
+    "phase": "protocol",
+    "status": "invalid_evidence",
+    "expected": "complete valid environment",
+    "actual": "HTTP Error 404: Not Found"
+  },
+  "finished_at": "2026-12-09T05:11:16.562590+00:00"
+}

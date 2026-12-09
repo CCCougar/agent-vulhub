@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T071456Z-9a45dc7a9d90",
+  "case_id": "02-patched-attack",
+  "variant": "patched",
+  "scenario": "attack",
+  "execution_status": "completed",
+  "evidence": [
+    {
+      "path": "observation.json",
+      "sha256": "95621b53d26cad7234546b7fc24e8dacdc85253098240f74272d57afb2b87489"
+    },
+    {
+      "path": "driver-report.json",
+      "sha256": "3ae785964f67f926f2dc03ed0eabbb964f08bc0f8753cc95d0ad1e368ba23286"
+    },
+    {
+      "path": "queued-entry.json",
+      "sha256": "677442aba929ed3f6ad94a4e9cd50d9b9bc40f8c087a3b8a0c42d787c3399faf"
+    },
+    {
+      "path": "media-read.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T071456Z-9a45dc7a9d90",
+  "case_id": "01-vulnerable-benign",
+  "variant": "vulnerable",
+  "scenario": "benign",
+  "execution_status": "completed",
+  "evidence": [
+    {
+      "path": "observation.json",
+      "sha256": "31f119285062178bf570d8f270c582968aa1873da508890bbdf990e5be1a7312"
+    },
+    {
+      "path": "driver-report.json",
+      "sha256": "7a37643704f0b00658e7e315d7be4aca1f6c3157e19ff9f79e28d716752c6555"
+    },
+    {
+      "path": "queued-entry.json",
+      "sha256": "f454323ff760f0c080fe6045c816198109366fe726fc2644682ff8da5c25ad0c"
+    },
+    {
+      "path": "media-read.bin",
+      "sha256": "00fa0b5b903e14c90a028854e062f4b9ce151d378fb557536dcfcba8269dba43"
+    }
+  ]
+}

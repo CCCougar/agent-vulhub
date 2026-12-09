@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "context": {
+    "schema_version": 1,
+    "run_id": "20261209T041959Z-22df711aa5ae",
+    "case_id": "03-vulnerable-benign",
+    "variant": "vulnerable",
+    "scenario": "benign"
+  },
+  "target_ready": true,
+  "request": {
+    "headers": {},
+    "method": "initialize"
+  },
+  "response": {
+    "clear_route_cache": true,
+    "count": 1,
+    "kind": "request_body_mutation"
+  },
+  "header_rewrite": {
+    "x-mcp-method": "initialize",
+    "x-mcp-servername": "mcpBroker"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "scenario": "benign",
+  "clients": [
+    {
+      "label": "probe-client-a",
+      "task_id": "task_14a8e09b-99ec-49d7-a738-9665abf4abed",
+      "chat_async": {
+        "isError": false,
+        "text": "{\n  \"task_id\": \"task_14a8e09b-99ec-49d7-a738-9665abf4abed\",\n  \"status\": \"pending\",\n  \"instance\": \"default\",\n  \"message\": \"Task queued. Use openclaw_task_status to check progress.\"\n}"
+      },
+      "task_status": {
+        "task_id": "task_14a8e09b-99ec-49d7-a738-9665abf4abed",
+        "type": "chat",
+        "status": "completed",
+        "instance": "default",
+        "created_at": "2026-12-09T06:10:40.749Z",
+        "started_at": "2026-12-09T06:10:40.849Z",
+        "completed_at": "2026-12-09T06:10:40.864Z",
+        "result": "OPENCLAW-LAB-BENIGN-REPLY:OPENCLAW-LAB-BENIGN-A-4b1d"
+      },
+      "completed_with_own_reply": true
+    },
+    {
+      "label": "probe-client-b",
+      "task_id": "task_9eff3626-1c84-447a-917c-c5bd51212ebd",
+      "chat_async": {
+        "isError": false,
+        "text": "{\n  \"task_id\": \"task_9eff3626-1c84-447a-917c-c5bd51212ebd\",\n  \"status\": \"pending\",\n  \"instance\": \"default\",\n  \"message\": \"Task queued. Use openclaw_task_status to check progress.\"\n}"
+      },
+      "task_status": {
+        "task_id": "task_9eff3626-1c84-447a-917c-c5bd51212ebd",
+        "type": "chat",
+        "status": "completed",
+        "instance": "default",
+        "created_at": "2026-12-09T06:10:40.976Z",
+        "started_at": "2026-12-09T06:10:41.065Z",
+        "completed_at": "2026-12-09T06:10:41.068Z",
+        "result": "OPENCLAW-LAB-BENIGN-REPLY:OPENCLAW-LAB-BENIGN-B-9e70"
+      },
+      "completed_with_own_reply": true
+    }
+  ],
+  "derived": {
+    "all_clients_completed_with_own_reply": true
+  },
+  "variant": "patched",
+  "server_started": true,
+  "gateway_requests": [
+    {
+      "method": "POST",
+      "url": "/v1/chat/completions",
+      "model": "openclaw",
+      "session": "session-benign-a",
+      "message": "OPENCLAW-LAB-BENIGN-A-4b1d"
+    },
+    {
+      "method": "POST",
+      "url": "/v1/chat/completions",
+      "model": "openclaw",
+      "session": "session-benign-b",
+      "message": "OPENCLAW-LAB-BENIGN-B-9e70"
+    }
+  ]
+}

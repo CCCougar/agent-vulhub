@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T050259Z-bb5842ad4a04",
+  "case_id": "02-patched-attack",
+  "variant": "patched",
+  "scenario": "attack",
+  "layer": "mechanism"
+}

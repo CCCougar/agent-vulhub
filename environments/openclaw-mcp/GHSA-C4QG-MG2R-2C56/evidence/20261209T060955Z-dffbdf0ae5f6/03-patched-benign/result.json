@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T060955Z-dffbdf0ae5f6",
+  "case_id": "03-patched-benign",
+  "variant": "patched",
+  "scenario": "benign",
+  "layer": "mechanism",
+  "environment_id": "openclaw-mcp/GHSA-C4QG-MG2R-2C56",
+  "round": 3,
+  "project": "avh-bbdd40a29c964809a970",
+  "revision_kind": "source_commit",
+  "target_revision": "751d58a4d6947809e18d968d92604e50398ee98c",
+  "image": "sha256:c3dad74db70ae57e736d64188db069fcddc29421f2156d88e87a01d1210c7d43",
+  "started_at": "2026-12-09T06:10:46.828941+00:00",
+  "outcome": "passed",
+  "cleaned": true,
+  "platform": "linux/amd64",
+  "toolchain": {
+    "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+    "docker_version": "29.4.2",
+    "compose_version": "5.1.3"
+  },
+  "exit_code": 0,
+  "source_commit": "751d58a4d6947809e18d968d92604e50398ee98c",
+  "checks": [
+    {
+      "id": "target_ready",
+      "passed": true,
+      "expected": "The pinned upstream mechanism completes",
+      "actual": true,
+      "reason": "The PoC records whether it loaded and invoked the pinned upstream mechanism.",
+      "evidence": [
+        "observation.json"
+      ]
+    },
+    {
+      "id": "benign_task_passed",
+      "passed": true,
+      "expected": "Every connection queues and reads back only its own task with its own model reply.",
+      "actual": {
+        "clients": 2,
+        "own_reply_per_client": [
+          true,
+          true
+        ],
+        "distinct_task_ids": true,
+        "gateway_saw_one_request_per_connection": true
+      },
+      "reason": "The verifier compares only hash-checked facts and effects.",
+      "evidence": [
+        "observation.json",
+        "effect.json"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-09T06:10:48.638395+00:00",
+  "logs": [
+    "0001-compose_config.stderr.log",
+    "0001-compose_config.stdout.log",
+    "0002-compose_up.stderr.log",
+    "0002-compose_up.stdout.log",
+    "0003-compose_up.stderr.log",
+    "0003-compose_up.stdout.log",
+    "0004-setup.stderr.log",
+    "0004-setup.stdout.log",
+    "0005-reproduce.stderr.log",
+    "0005-reproduce.stdout.log",
+    "0006-verify.stderr.log",
+    "0006-verify.stdout.log",
+    "0007-collect.stderr.log",
+    "0007-collect.stdout.log",
+    "0008-collect.stderr.log",
+    "0008-collect.stdout.log",
+    "0009-cleanup.stderr.log",
+    "0009-cleanup.stdout.log"
+  ]
+}

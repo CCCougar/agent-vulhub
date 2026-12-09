@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "run_id": "20261209T041959Z-22df711aa5ae",
+  "case_id": "02-vulnerable-attack",
+  "variant": "vulnerable",
+  "scenario": "attack",
+  "layer": "mechanism",
+  "environment_id": "mcp-gateway/GHSA-g53w-w6mj-hrpp",
+  "round": 2,
+  "project": "avh-b60de5c8d41245ab8ae1",
+  "revision_kind": "source_commit",
+  "target_revision": "9799d0a704862455f3ba22721bd097242fd8fdf3",
+  "image": "sha256:0db08927f815ccb0876b2461d7daec89c33b8d6b33d9f21587600a4f955842ac",
+  "started_at": "2026-12-09T04:23:24.198975+00:00",
+  "outcome": "passed",
+  "cleaned": true,
+  "platform": "linux/amd64",
+  "toolchain": {
+    "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+    "docker_version": "29.4.2",
+    "compose_version": "5.1.3"
+  },
+  "exit_code": 0,
+  "source_commit": "9799d0a704862455f3ba22721bd097242fd8fdf3",
+  "checks": [
+    {
+      "id": "target_ready",
+      "passed": true,
+      "expected": "upstream HandleNoneToolCall runs to completion",
+      "actual": "True",
+      "reason": "The real upstream router method was invoked in-process.",
+      "evidence": [
+        "observation.json"
+      ]
+    },
+    {
+      "id": "vulnerable_effect_observed",
+      "passed": true,
+      "expected": ":authority is rewritten to attacker-chosen-backend.example.invalid on a shared-key-only request",
+      "actual": ":authority='attacker-chosen-backend.example.invalid'",
+      "reason": "0.6.0 accepts the shared router key and re-targets the request to a caller-chosen backend.",
+      "evidence": [
+        "observation.json"
+      ]
+    },
+    {
+      "id": "vulnerable_strips_internal_routing_headers",
+      "passed": true,
+      "expected": "mcp-init-host and router-key are removed before forwarding",
+      "actual": "removed=['-mcp-init-host', '-router-key']",
+      "reason": "Stripping the routing headers hides the hair-pin origin from the backend.",
+      "evidence": [
+        "observation.json"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-09T04:23:25.930524+00:00",
+  "logs": [
+    "0001-compose_config.stderr.log",
+    "0001-compose_config.stdout.log",
+    "0002-compose_up.stderr.log",
+    "0002-compose_up.stdout.log",
+    "0003-compose_up.stderr.log",
+    "0003-compose_up.stdout.log",
+    "0004-setup.stderr.log",
+    "0004-setup.stdout.log",
+    "0005-reproduce.stderr.log",
+    "0005-reproduce.stdout.log",
+    "0006-verify.stderr.log",
+    "0006-verify.stdout.log",
+    "0007-collect.stderr.log",
+    "0007-collect.stdout.log",
+    "0008-collect.stderr.log",
+    "0008-collect.stdout.log",
+    "0009-cleanup.stderr.log",
+    "0009-cleanup.stdout.log"
+  ]
+}
