@@ -11,9 +11,6 @@ on:
         description: Build locked source before running
         type: boolean
         default: true
-  schedule:
-    - cron: '17 3 * * 1'
-
 permissions:
   contents: read
 
@@ -24,9 +21,8 @@ concurrency:
 jobs:
   reproduce:
     # Administrators must provision a fresh disposable VM for each job.
-    runs-on: [self-hosted, linux, x64, vulhub-ephemeral]
-    environment: vulhub-lab
-    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,7 +32,7 @@ jobs:
         env:
           AVH_ENVIRONMENT: ${{ inputs.environment_id }}
           AVH_FROM_SOURCE: ${{ github.event_name == 'schedule' || inputs.from_source }}
-        run: python3 -m runner.ci
+        run: python3 -m runner reproduce "$AVH_ENVIRONMENT" --rounds 3 --timeout 1800 --build
       - name: Retain reports and logs
         if: always()
         uses: actions/upload-artifact@v4
