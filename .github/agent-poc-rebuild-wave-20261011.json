@@ -292,7 +292,7 @@
     },
     {
       "environment_id": "in-spring-ai-s-tool-calling-support/CVE-2026-59318",
-      "fingerprint": "6783148c6535f8ff9753b1891dc2e5237a54eca8ef1992fbb109228defd6dd9a"
+      "fingerprint": "61442caaf0d94443c0d73fe9aba6d56bc35191ae2365decd685da913490a6375"
     },
     {
       "environment_id": "inspector/CVE-2025-58444",
