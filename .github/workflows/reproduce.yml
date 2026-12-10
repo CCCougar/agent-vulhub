@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: isolated-reproduction
+  group: isolated-reproduction-${{ inputs.environment_id }}
   cancel-in-progress: false
 
 jobs:
