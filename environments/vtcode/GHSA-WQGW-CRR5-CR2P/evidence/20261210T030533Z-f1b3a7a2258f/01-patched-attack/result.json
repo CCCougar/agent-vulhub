@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "run_id": "20261210T030533Z-f1b3a7a2258f",
+  "case_id": "01-patched-attack",
+  "variant": "patched",
+  "scenario": "attack",
+  "layer": "mechanism",
+  "environment_id": "vtcode/GHSA-WQGW-CRR5-CR2P",
+  "round": 1,
+  "project": "avh-bd4f28e5969348bcb5df",
+  "revision_kind": "source_commit",
+  "target_revision": "9bbdc9123d4e01fa8f2e12e7abe341d4c69af66b",
+  "image": "sha256:37315974ebc1230f7377d91000224f84b32cfb4f4e2c9ebd8e1d5884f4689d2c",
+  "started_at": "2026-12-10T03:39:31.821946+00:00",
+  "outcome": "passed",
+  "cleaned": true,
+  "platform": "linux/amd64",
+  "toolchain": {
+    "runner_fingerprint": "8908f08026560d86c975679af3c7fe3a2d949230168a9b2b8a9e4624ec2b456f",
+    "docker_version": "29.4.2",
+    "compose_version": "5.1.3"
+  },
+  "exit_code": 0,
+  "source_commit": "9bbdc9123d4e01fa8f2e12e7abe341d4c69af66b",
+  "checks": [
+    {
+      "id": "target_ready",
+      "passed": true,
+      "expected": "the real upstream LifecycleHookEngine runs and reports its gate state",
+      "actual": "target_ready=True",
+      "reason": "The pinned revision's own engine executed the configured session_start hook.",
+      "evidence": [
+        "observation.json",
+        "canary_approved.txt"
+      ]
+    },
+    {
+      "id": "patched_effect_blocked",
+      "passed": true,
+      "expected": "the unapproved workspace hook is skipped with a reason, while the approved set still runs",
+      "actual": "gated=True; needed_approval=True; hook_ran=False; skip_reason=True; needed_after_approval=False; approved_hook_ran=True",
+      "reason": "The engine gates workspace hook content, surfaces the skip, and approve_workspace_hooks() re-enables the exact set.",
+      "evidence": [
+        "observation.json",
+        "canary_approved.txt"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-10T03:39:33.738103+00:00",
+  "logs": [
+    "0001-compose_config.stderr.log",
+    "0001-compose_config.stdout.log",
+    "0002-compose_up.stderr.log",
+    "0002-compose_up.stdout.log",
+    "0003-compose_up.stderr.log",
+    "0003-compose_up.stdout.log",
+    "0004-setup.stderr.log",
+    "0004-setup.stdout.log",
+    "0005-reproduce.stderr.log",
+    "0005-reproduce.stdout.log",
+    "0006-verify.stderr.log",
+    "0006-verify.stdout.log",
+    "0007-collect.stderr.log",
+    "0007-collect.stdout.log",
+    "0008-collect.stderr.log",
+    "0008-collect.stdout.log",
+    "0009-cleanup.stderr.log",
+    "0009-cleanup.stdout.log"
+  ]
+}
