@@ -13,3 +13,5 @@ staging/
 .DS_Store
 .cache/
 *.before-update
+LLM_api(read-only).txt
+proxy.txt
